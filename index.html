@@ -50,7 +50,7 @@ nav .pill{mix-blend-mode:normal}
 
 section{position:relative}
 .band{padding:clamp(72px,10vw,150px) 0}
-.split{display:flex;justify-content:space-between;font-size:clamp(56px,12.5vw,200px);margin-bottom:clamp(32px,5vw,72px);overflow:hidden}
+.split{display:flex;justify-content:space-between;font-size:clamp(56px,12.5vw,200px);padding:56px 0;margin:-56px 0 calc(clamp(32px,5vw,72px) - 56px);overflow:hidden}
 .split i{font-style:normal;display:inline-block;flex:none;white-space:nowrap;will-change:transform}
 .split .o{color:var(--ac);text-shadow:var(--glow)}
 .kicker{color:var(--ac);font-size:14px;font-weight:500;margin:0 0 8px}
@@ -490,6 +490,7 @@ function onScroll() {
     a.style.transform = `translateX(${-d*60}%)`;
     c.style.transform = `translateX(${d*60}%)`;
     o.style.transform = `translateY(${d*80}%) rotate(${d*-90}deg) scale(${.4 + p*.6})`;
+    o.style.opacity = Math.min(1, p * 1.6);
   });
 }
 function fit() {
