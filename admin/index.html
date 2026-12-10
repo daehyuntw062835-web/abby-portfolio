@@ -8,5 +8,128 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+  <script>
+  /* 自訂欄位「multi-images」：一次選多張圖片上傳，可排序、刪除 */
+  (function () {
+    var h = window.h;
+    var MAX = 2200; // 長邊超過這個像素就自動縮小，避免手機原圖太大
+
+    function toArr(v) { return !v ? [] : (v.toJS ? v.toJS() : v.slice()); }
+
+    // 檔名一律改成英數，避免中文檔名在網址上出問題，也避免同名覆蓋
+    function safeName(file, i, ext) {
+      var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+      return 'img-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' +
+        p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()) + '-' + (i + 1) + '-' +
+        Math.random().toString(36).slice(2, 6) + '.' + ext;
+    }
+
+    function shrink(file) {
+      return new Promise(function (resolve) {
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return resolve(file);
+        var url = URL.createObjectURL(file), img = new Image();
+        img.onload = function () {
+          URL.revokeObjectURL(url);
+          var w = img.naturalWidth, hgt = img.naturalHeight, s = Math.min(1, MAX / Math.max(w, hgt));
+          if (s === 1 && file.size < 1.5e6) return resolve(file);
+          var c = document.createElement('canvas');
+          c.width = Math.round(w * s); c.height = Math.round(hgt * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          var type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+          c.toBlob(function (b) { resolve(b && b.size < file.size ? new File([b], file.name, { type: type }) : file); }, type, 0.85);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      });
+    }
+
+    var Control = createClass({
+      getInitialState: function () { return { busy: '', thumbs: {} }; },
+      list: function () { return toArr(this.props.value); },
+      set: function (a) { this.props.onChange(a); },
+      thumb: function (path) {
+        var t = this.state.thumbs[path];
+        if (t) return t;
+        try {
+          var a = this.props.getAsset(path, this.props.field), self = this;
+          if (a && typeof a.then === 'function') {
+            a.then(function (r) { var o = {}; o[path] = String(r); self.setState({ thumbs: Object.assign({}, self.state.thumbs, o) }); });
+            return '';
+          }
+          return a ? String(a) : path;
+        } catch (e) { return path; }
+      },
+      pick: function () { this.inp && this.inp.click(); },
+      upload: async function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        e.target.value = '';
+        if (!files.length) return;
+        var folder = (this.props.config && this.props.config.get && this.props.config.get('public_folder')) || '/uploads';
+        var added = [], thumbs = Object.assign({}, this.state.thumbs);
+        for (var i = 0; i < files.length; i++) {
+          this.setState({ busy: '處理中 ' + (i + 1) + ' / ' + files.length + '…' });
+          var f = await shrink(files[i]);
+          var ext = f.type === 'image/png' ? 'png' : f.type === 'image/jpeg' ? 'jpg' : ((files[i].name.split('.').pop() || 'jpg').toLowerCase());
+          var named = new File([f], safeName(files[i], i, ext), { type: f.type });
+          try {
+            await this.props.onPersistMedia(named, { field: this.props.field });
+            var p = folder.replace(/\/$/, '') + '/' + named.name;
+            added.push(p);
+            thumbs[p] = URL.createObjectURL(named);
+          } catch (err) { console.error(err); }
+        }
+        this.setState({ busy: '', thumbs: thumbs });
+        this.set(this.list().concat(added));
+      },
+      move: function (i, d) {
+        var a = this.list(), j = i + d;
+        if (j < 0 || j >= a.length) return;
+        var t = a[i]; a[i] = a[j]; a[j] = t; this.set(a);
+      },
+      remove: function (i) { var a = this.list(); a.splice(i, 1); this.set(a); },
+      clearAll: function () { if (window.confirm('確定要移除這個作品的全部圖片嗎？（只是從作品移除，檔案仍保留在媒體庫）')) this.set([]); },
+      render: function () {
+        var self = this, a = this.list();
+        var btn = 'border:0;border-radius:6px;cursor:pointer;font-size:13px;';
+        var css = function (s) { var o = {}; s.split(';').forEach(function (r) { var k = r.split(':'); if (k[1]) o[k[0].trim().replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); })] = k.slice(1).join(':').trim(); }); return o; };
+        return h('div', { className: this.props.classNameWrapper, style: { padding: '14px' } },
+          h('div', { style: css('display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px') },
+            h('button', { type: 'button', onClick: this.pick, disabled: !!this.state.busy, style: css(btn + 'background:#3a69c7;color:#fff;padding:9px 16px;font-weight:600') }, '＋ 一次上傳多張圖片'),
+            h('span', { style: css('font-size:13px;color:#555') }, this.state.busy || ('目前 ' + a.length + ' 張・可按住 Cmd 或 Shift 一次選多張')),
+            a.length ? h('button', { type: 'button', onClick: this.clearAll, style: css(btn + 'background:none;color:#c0392b;margin-left:auto') }, '全部移除') : null,
+            h('input', { ref: (function (s) { return function (el) { s.inp = el; }; })(this), type: 'file', multiple: true, accept: 'image/*', style: { display: 'none' }, onChange: this.upload })
+          ),
+          h('div', { style: css('display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px') },
+            a.map(function (p, i) {
+              return h('div', { key: p + i, style: css('border:1px solid #dfdfe3;border-radius:8px;overflow:hidden;background:#fafafa') },
+                h('div', { style: css('position:relative;aspect-ratio:1;background:#eee') },
+                  h('img', { src: self.thumb(p), alt: '', style: css('width:100%;height:100%;object-fit:cover;display:block') }),
+                  h('span', { style: css('position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:1px 6px;border-radius:10px') }, i + 1)
+                ),
+                h('div', { style: css('display:flex;justify-content:space-between;padding:4px') },
+                  h('button', { type: 'button', title: '往前', onClick: function () { self.move(i, -1); }, style: css(btn + 'background:#eef;padding:3px 8px') }, '←'),
+                  h('button', { type: 'button', title: '刪除', onClick: function () { self.remove(i); }, style: css(btn + 'background:#fdecea;color:#c0392b;padding:3px 8px') }, '✕'),
+                  h('button', { type: 'button', title: '往後', onClick: function () { self.move(i, 1); }, style: css(btn + 'background:#eef;padding:3px 8px') }, '→')
+                )
+              );
+            })
+          )
+        );
+      }
+    });
+
+    var Preview = createClass({
+      render: function () {
+        var a = toArr(this.props.value), self = this;
+        return h('div', null, a.map(function (p, i) {
+          var u = self.props.getAsset ? String(self.props.getAsset(p, self.props.field)) : p;
+          return h("img", { key: i, src: (u.indexOf("[object")===0 ? p : u), style: { width: '100px', margin: '2px' } });
+        }));
+      }
+    });
+
+    CMS.registerWidget('multi-images', Control, Preview);
+  })();
+  </script>
 </body>
 </html>

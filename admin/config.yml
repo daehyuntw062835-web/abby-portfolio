@@ -72,9 +72,10 @@ collections:
               - { label: 影片（mp4，可不填）, name: video, widget: file, required: false, default: "" }
               - label: 作品圖片
                 name: images
-                widget: list
+                widget: multi-images
                 required: false
-                field: { label: 圖片, name: image, widget: image }
+                default: []
+                hint: "按「一次上傳多張圖片」可同時選很多張；用 ← → 調整順序，✕ 移除"
 
           - label: 文件下載（PDF、Word 等）
             name: documents
