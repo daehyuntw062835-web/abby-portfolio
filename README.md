@@ -74,3 +74,4 @@ Netlify →「Forms」→ 按「Enable form detection」，之後重新部署一
 ## 三、注意事項
 - 後台上傳的檔案都存在 GitHub 的 `uploads/` 資料夾，刪除作品時圖片不會自動刪除，可以在後台右上角「媒體」裡手動刪除。
 - 網站主色 `#dbfff9` 和版型寫在 `index.html`，若要改設計，再請設計者協助。
+
