@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abby's Portfolio｜平面設計・攝影</title>
+<meta name="claude:search" content="A dark, premium 3D interactive portfolio website for a graphic designer and photographer. Visitors scroll through giant split typography and a rotating 3D gem, open portfolio galleries and videos, read service prices and monthly plans with LINE buttons, and leave a message. Black with an ice-mint accent, like an agency or personal portfolio site.">
+<meta name="description" content="陳思羽 Abby 的作品集：平面設計、商業與人像攝影、設計家教。">
+<meta property="og:title" content="Abby's Portfolio｜平面設計・攝影">
+<meta property="og:image" content="uploads/cover-2024-2025.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23dbfff9'%3EAB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet confidence of a designer's studio at night — sparse, precise, a little playful.
+   IDEA: a printed specimen sheet come alive — giant letters of her name split apart as you scroll.
+   PICTURE: a faceted black 3D gem with ice-mint edges floating between the letters, turning toward the cursor.
+   COLOUR and TYPE: near-black #0a0a0a fields, warm off-white ink, one accent #dbfff9 (ice mint); Syne 800 + Noto Sans TC.
+   LAYOUT: full-bleed bands, oversized type at the edges, content in a 1240px column, stacks below 600px. */
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#121212;--ink:#f2efe8;--mute:#8d8a84;--line:#262626;--ac:#dbfff9;--acInk:#0a0a0a;--glow:0 0 38px rgba(219,255,249,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.disp{font-family:Syne,"Noto Sans TC",sans-serif;font-weight:800;line-height:.86;letter-spacing:-.03em}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:16px max(5vw,16px);mix-blend-mode:difference;color:#fff}
+nav .logo{font:800 22px Syne,sans-serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px;font-size:14px}
+nav .links a{text-decoration:none;opacity:.8}nav .links a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:99px;background:var(--ac);color:var(--acInk);font:700 15px "Noto Sans TC",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pill:hover{transform:scale(1.05);box-shadow:var(--glow)}
+nav .pill{mix-blend-mode:normal}
+@media(max-width:760px){nav .links{display:none}}
+
+#hero{position:relative;height:200vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.big{position:absolute;font-size:clamp(110px,26vw,400px);color:var(--ink);will-change:transform;pointer-events:none}
+.b1{top:9vh;left:4vw}.b2{bottom:6vh;right:4vw}
+.marq{position:absolute;left:50%;top:50%;width:min(780px,92vw);transform:translate(-50%,-50%) rotate(-6deg);background:var(--ac);color:var(--acInk);border-radius:99px;overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:700;letter-spacing:.06em;z-index:2;box-shadow:var(--glow)}
+.marq span{display:inline-block;animation:mq 22s linear infinite;padding-left:100%}
+@keyframes mq{to{transform:translateX(-100%)}}
+.hcap{position:absolute;left:max(5vw,16px);bottom:6vh;max-width:300px;color:var(--mute);font-size:14px;z-index:2}
+.hcap b{display:block;color:var(--ink);font-size:17px;font-weight:500}
+.cue{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);font-size:12px;color:var(--mute);letter-spacing:.2em}
+
+section{position:relative}
+.band{padding:clamp(72px,10vw,150px) 0}
+.split{display:flex;justify-content:space-between;font-size:clamp(56px,12.5vw,200px);margin-bottom:clamp(32px,5vw,72px);overflow:hidden}
+.split i{font-style:normal;display:inline-block;flex:none;white-space:nowrap;will-change:transform}
+.split .o{color:var(--ac);text-shadow:var(--glow)}
+.kicker{color:var(--ac);font-size:14px;font-weight:500;margin:0 0 8px}
+.note{color:var(--mute);font-size:13px;margin-top:18px}
+
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about h3{font-size:clamp(28px,3.4vw,46px);line-height:1.2;margin:0 0 28px;font-weight:500;text-wrap:balance}
+.about p{margin:0 0 18px;color:#cfccc5;max-width:62ch}
+.photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.chips span{padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--mute)}
+.linkbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;background:none;color:var(--ink);border:1px solid var(--line);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer;text-decoration:none;transition:border-color .3s,color .3s}
+.linkbtn:hover{border-color:var(--ac);color:var(--ac)}
+
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);perspective:1200px}
+.card{position:relative;display:block;width:100%;border:0;padding:0;color:inherit;text-align:left;border-radius:18px;overflow:hidden;background:var(--bg2);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer;aspect-ratio:4/5;font:inherit}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform .6s,filter .6s;filter:grayscale(.35) brightness(.8)}
+.card:hover img,.card:focus-visible img{filter:none;transform:scale(1.14)}
+.card .meta{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.88));transform:translateZ(40px)}
+.card .meta b{display:block;font-size:20px;font-weight:500}
+.card .meta small{color:var(--ac);font-size:13px}
+.card .kind{position:absolute;top:16px;right:16px;padding:4px 12px;border-radius:99px;background:rgba(10,10,10,.7);backdrop-filter:blur(6px);font-size:12px;color:var(--ac)}
+.card .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover .glare{opacity:1}
+@media(min-width:861px){.works>:nth-child(3n+2){margin-top:60px}}
+
+.docs{display:grid;gap:12px}
+.doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 24px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:border-color .3s}
+.doc:hover{border-color:var(--ac)}
+.doc .ext{font:800 14px Syne,sans-serif;color:var(--acInk);background:var(--ac);border-radius:10px;padding:10px 12px;min-width:56px;text-align:center}
+.doc b{display:block;font-weight:500;font-size:18px}.doc small{color:var(--mute)}
+.doc .dl{color:var(--ac);white-space:nowrap;font-size:14px}
+
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-bottom:clamp(48px,6vw,90px)}
+.svcs div{border-top:1px solid var(--ac);padding-top:18px}
+.svcs h4{margin:0 0 6px;font-size:22px;font-weight:500}.svcs p{margin:0;color:var(--mute);font-size:15px}
+.svc{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);transition:padding .4s,color .4s}
+.row:hover{padding-left:18px;color:var(--ac)}
+.row h4{margin:0;font-size:clamp(20px,2.4vw,30px);font-weight:500}
+.row p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.row .t{color:var(--mute);font-size:14px;white-space:nowrap}
+.row .p{font:700 clamp(20px,2.2vw,28px) Syne,sans-serif;white-space:nowrap}
+.row .p small{font:400 13px "Noto Sans TC";color:var(--mute);margin-left:4px}
+
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.plan{position:relative;border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3vw,44px);background:linear-gradient(160deg,#151515,#0c0c0c);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.plan:hover{border-color:var(--ac)}
+.plan.hot{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
+.plan .tag{font-size:13px;opacity:.7}
+.plan h4{margin:6px 0 18px;font-size:clamp(22px,2.4vw,30px);font-weight:700}
+.plan .price{font:800 clamp(44px,5.4vw,84px)/1 Syne,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.plan .price small{font:500 15px "Noto Sans TC";margin-left:6px;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:22px 0 30px;font-size:15px}
+.plan li{padding:8px 0;border-top:1px solid rgba(128,128,128,.25)}
+.plan.hot .pill{background:var(--acInk);color:var(--ac)}
+
+#contact{background:var(--ac);color:var(--acInk)}
+#contact .split .o{color:var(--bg);text-shadow:none}
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.info{display:grid;gap:22px;align-content:start}
+.info h5{margin:0 0 4px;font-size:13px;font-weight:500;opacity:.65}
+.info p{margin:0}
+.info a{text-decoration:none;border-bottom:1px solid rgba(10,10,10,.3)}
+.hrs{display:grid;grid-template-columns:auto auto;gap:2px 18px;justify-content:start}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{border:1px solid rgba(10,10,10,.35);border-radius:99px;padding:6px 16px;min-height:36px;display:inline-flex;align-items:center}
+#contact .pill{background:var(--acInk);color:var(--ac);justify-self:start}
+form{display:grid;gap:14px;background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,36px)}
+form h4{margin:0 0 4px;font-size:22px;font-weight:500}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea{font:16px "Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:transparent}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form .pill{justify-self:start}
+.status{margin:0;font-size:14px;min-height:1.5em;color:var(--ac)}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--ac);color:var(--acInk);padding:24px 0;font-size:13px;border-top:1px solid rgba(10,10,10,.12)}
+
+/* viewer */
+dialog{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(6,6,6,.96);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.vw{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.vh{display:flex;align-items:flex-start;gap:20px;padding:18px max(4vw,16px)}
+.vh div{margin-right:auto}
+.vh h3{margin:0;font-size:clamp(20px,2.4vw,28px);font-weight:500}
+.vh p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:80ch}
+.x{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.x:hover{border-color:var(--ac);color:var(--ac)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;padding:0 max(4vw,16px)}
+.slide img,.slide video{max-width:100%;max-height:calc(100dvh - 200px);width:auto;height:auto;object-fit:contain;border-radius:8px}
+.slide video{width:min(100%,1200px);background:#000}
+.vf{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px;font:500 14px Syne,sans-serif;color:var(--mute)}
+.vf button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.vf button:hover{border-color:var(--ac);color:var(--ac)}
+.vf.one{visibility:hidden}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+#cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:50;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s}
+#cur.big{width:70px;height:70px;margin:-35px 0 0 -35px}
+@media(hover:none){#cur{display:none}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#contact :focus-visible{outline-color:var(--acInk)}
+
+@media(max-width:860px){.works{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about,.cgrid{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px}}
+@media(max-width:600px){.works,.plans,.svcs,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .t{display:none}.hcap{display:none}.doc{grid-template-columns:auto minmax(0,1fr)}.doc .dl{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="cur" aria-hidden="true"></div>
+
+<nav>
+  <a class="logo" href="#hero">ABBY</a>
+  <div class="links"><a href="#about">關於我</a><a href="#works">作品集</a><a href="#services">報價表</a><a href="#plans">方案與定價</a><a href="#contact">聯絡我</a></div>
+  <a class="pill" id="navBtn" href="https://line.me/R/ti/p/@600cnbtt" target="_blank" rel="noopener">LINE 諮詢</a>
+</nav>
+
+<main>
+<section id="hero">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="big disp b1" id="b1">AB</div>
+    <div class="big disp b2" id="b2">BY</div>
+    <div class="marq" aria-label="服務項目"><span id="marq"></span></div>
+    <div class="hcap"><b id="hName">陳思羽 Abby</b><span id="hTag"></span></div>
+    <div class="cue">SCROLL</div>
+  </div>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap">
+    <div class="split disp" data-split aria-label="About"><i>AB</i><i class="o">O</i><i>UT</i></div>
+    <div class="about">
+      <div class="rv"><div class="photo"><img id="aPhoto" alt="陳思羽 Abby" loading="lazy"></div></div>
+      <div class="rv">
+        <p class="kicker">About me 關於我</p>
+        <h3 id="aHead"></h3>
+        <div id="aBody"></div>
+        <div class="chips" id="aTags"></div>
+        <button class="linkbtn" id="aProfile" type="button" hidden>查看個人資料 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works" class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="split disp" data-split aria-label="Works"><i>W</i><i class="o">O</i><i>RKS</i></div>
+    <p class="kicker rv">平面設計作品</p>
+    <p class="rv" id="wIntro" style="max-width:62ch;color:#cfccc5;margin:0 0 36px"></p>
+    <div class="works" id="works-grid"></div>
+  </div>
+</section>
+
+<section id="docs" class="band" style="padding-top:0" hidden>
+  <div class="wrap">
+    <p class="kicker rv">文件下載</p>
+    <div class="docs rv" id="docList"></div>
+  </div>
+</section>
+
+<section id="services" class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="split disp" data-split aria-label="Price"><i>PRI</i><i class="o">C</i><i>E</i></div>
+    <p class="kicker rv">服務項目</p>
+    <div class="svcs rv" id="svcs"></div>
+    <p class="kicker rv">報價表</p>
+    <div class="svc rv" id="quotes"></div>
+    <p class="note" id="qNote"></p>
+  </div>
+</section>
+
+<section id="plans" class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="split disp" data-split aria-label="Plans"><i>PL</i><i class="o">A</i><i>NS</i></div>
+    <p class="kicker rv">方案與定價</p>
+    <div class="plans" id="planList"></div>
+    <p class="note" id="pNote"></p>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="wrap">
+    <div class="split disp" data-split aria-label="Contact"><i>C</i><i class="o">O</i><i>NTACT</i></div>
+    <div class="cgrid">
+      <div class="info rv">
+        <div><h5>LINE@</h5><p><a id="cLine" href="#" target="_blank" rel="noopener"></a></p></div>
+        <div><h5>Email</h5><p id="cMail"></p></div>
+        <div><h5>聯繫時間</h5><div class="hrs" id="cHours"></div></div>
+        <div><h5>社群</h5><div class="soc" id="cSoc"></div></div>
+        <a class="pill" id="cBtn" href="#" target="_blank" rel="noopener"></a>
+      </div>
+      <form class="rv" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="cForm">
+        <h4>留言給我</h4>
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>請勿填寫 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="two">
+          <label>姓名<input id="f-name" name="name" required autocomplete="name"></label>
+          <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <label>想詢問的內容<textarea id="f-msg" name="message" required></textarea></label>
+        <button class="pill" type="submit">送出</button>
+        <p class="status" id="fStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap" id="foot">© 2026 Abby's Portfolio · 平面設計／攝影</div></footer>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <div class="vw">
+    <div class="vh"><div><h3 id="vTitle"></h3><p id="vDesc"></p></div><button class="x" id="vClose" type="button" aria-label="關閉">✕</button></div>
+    <div class="strip" id="vStrip" tabindex="0"></div>
+    <div class="vf" id="vFoot"><button type="button" id="vPrev" aria-label="上一張">←</button><span id="vCount"></span><button type="button" id="vNext" aria-label="下一張">→</button></div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ACCENT = '#dbfff9';
+const mouse = {x:0, y:0};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => { u = String(u || '').trim(); if (!u) return '#'; if (/^(https?:|mailto:|tel:|#)/i.test(u)) return u; if (/^\/\//.test(u) || /^[a-z]+:/i.test(u)) return '#'; return u.replace(/^\.?\//, ''); };
+let data = null;
+
+/* ---------- render from content/site.json ---------- */
+function render(d) {
+  data = d;
+  if (d.seo?.title) document.title = d.seo.title;
+  const h = d.hero || {};
+  if (h.letters_top) $('b1').textContent = h.letters_top;
+  if (h.letters_bottom) $('b2').textContent = h.letters_bottom;
+  $('hName').textContent = h.name || '';
+  $('hTag').textContent = h.tagline || '';
+  const mq = (h.marquee || []).join(' ✦ ');
+  $('marq').textContent = mq ? (mq + ' ✦ ' + mq + ' ✦') : '';
+
+  const a = d.about || {};
+  $('aHead').textContent = a.heading || '';
+  $('aBody').innerHTML = String(a.body || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
+  if (a.photo) $('aPhoto').src = safeUrl(a.photo); else $('aPhoto').closest('.rv').hidden = true;
+  $('aTags').innerHTML = (a.tags || []).map(t => `<span>${esc(t)}</span>`).join('');
+  if (a.profile_image) { $('aProfile').hidden = false; $('aProfile').onclick = () => openViewer({title:'個人資料', description:'', images:[a.profile_image]}); }
+
+  $('wIntro').textContent = d.works_intro || '';
+  $('works-grid').innerHTML = (d.works || []).map((w, i) => `
+    <button class="card rv" type="button" data-w="${i}" aria-label="查看 ${esc(w.title)}">
+      <img src="${esc(safeUrl(w.cover || (w.images||[])[0]))}" alt="" loading="lazy">
+      <span class="kind">${w.video ? '影片' : (w.images||[]).length + ' 張'}</span>
+      <span class="glare"></span>
+      <span class="meta"><small>${esc([w.category, w.period].filter(Boolean).join(' · '))}</small><b>${esc(w.title)}</b></span>
+    </button>`).join('');
+
+  const docs = d.documents || [];
+  $('docs').hidden = !docs.length;
+  $('docList').innerHTML = docs.map(x => {
+    const url = safeUrl(x.file), ext = (url.split('?')[0].split('.').pop() || 'FILE').slice(0,4).toUpperCase();
+    return `<a class="doc" href="${esc(url)}" target="_blank" rel="noopener" download><span class="ext">${esc(ext)}</span><span><b>${esc(x.title)}</b><small>${esc(x.description)}</small></span><span class="dl">下載 ↓</span></a>`;
+  }).join('');
+
+  $('svcs').innerHTML = (d.services || []).map(s => `<div><h4>${esc(s.name)}</h4><p>${esc(s.detail)}</p></div>`).join('');
+  $('quotes').innerHTML = (d.quotes || []).map(q => `<div class="row"><div><h4>${esc(q.name)}</h4><p>${esc(q.detail)}</p></div><span class="t">${esc(q.duration)}</span><span class="p">${esc(q.price)}<small>${esc(q.unit)}</small></span></div>`).join('');
+  $('qNote').textContent = d.quote_note || '';
+
+  $('planList').innerHTML = (d.plans || []).map(p => `
+    <div class="plan rv${p.highlight ? ' hot' : ''}" data-tilt>
+      <div class="tag">${esc(p.label)}</div><h4>${esc(p.name)}</h4>
+      <div class="price">${esc(p.price)}<small>${esc(p.unit)}</small></div>
+      <ul>${(p.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      <a class="pill" href="${esc(safeUrl(p.button_link))}" target="_blank" rel="noopener">${esc(p.button_text || '加入 LINE 洽詢 →')}</a>
+    </div>`).join('');
+  $('pNote').textContent = d.plan_note || '';
+
+  const c = d.contact || {};
+  $('cLine').textContent = c.line_id || ''; $('cLine').href = safeUrl(c.line_link);
+  $('cMail').innerHTML = c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : '';
+  $('cHours').innerHTML = (c.hours || []).map(x => `<span>${esc(x.days)}</span><span>${esc(x.time)}</span>`).join('');
+  $('cSoc').innerHTML = (c.socials || []).map(s => `<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('');
+  $('cSoc').parentElement.hidden = !(c.socials || []).length;
+  $('cBtn').textContent = c.button_text || '用 LINE 跟我聊聊 →'; $('cBtn').href = safeUrl(c.line_link);
+  if (d.nav_button) { $('navBtn').textContent = d.nav_button.text; $('navBtn').href = safeUrl(d.nav_button.link); }
+  if (d.footer) $('foot').textContent = d.footer;
+
+  bindDynamic();
+}
+
+/* ---------- viewer (gallery / video) ---------- */
+const dlg = $('viewer'), strip = $('vStrip');
+let cur = 0, total = 0;
+function openViewer(w) {
+  $('vTitle').textContent = w.title || '';
+  $('vDesc').textContent = [w.period, w.place].filter(Boolean).join(' · ') + (w.description ? (w.period || w.place ? '　' : '') + w.description : '');
+  const imgs = w.images || [];
+  strip.innerHTML = w.video
+    ? `<div class="slide"><video src="${esc(safeUrl(w.video))}" poster="${esc(safeUrl(w.cover))}" controls playsinline preload="metadata"></video></div>`
+    : imgs.map((src, i) => `<div class="slide"><img src="${esc(safeUrl(src))}" alt="${esc(w.title)} 第 ${i+1} 張" loading="lazy"></div>`).join('');
+  total = w.video ? 1 : imgs.length; cur = 0;
+  $('vFoot').classList.toggle('one', total < 2);
+  updCount();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  strip.scrollLeft = 0; document.body.style.overflow = 'hidden';
+}
+function closeViewer() { strip.querySelectorAll('video').forEach(v => v.pause()); dlg.close ? dlg.close() : dlg.removeAttribute('open'); }
+dlg.addEventListener('close', () => { if (dlg.open) return; document.body.style.overflow = ''; strip.innerHTML = ''; });
+function go(n) { cur = Math.max(0, Math.min(total - 1, n)); strip.children[cur]?.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', inline:'center', block:'nearest'}); updCount(); }
+function updCount() { $('vCount').textContent = total ? `${cur + 1} / ${total}` : ''; }
+strip.addEventListener('scroll', () => { const n = Math.round(strip.scrollLeft / strip.clientWidth); if (n !== cur) { cur = n; updCount(); } }, {passive:true});
+$('vPrev').onclick = () => go(cur - 1); $('vNext').onclick = () => go(cur + 1); $('vClose').onclick = closeViewer;
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+dlg.addEventListener('click', e => { if (e.target.classList.contains('slide')) closeViewer(); });
+
+/* ---------- contact form (Netlify Forms) ---------- */
+$('cForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, st = $('fStatus');
+  st.textContent = '傳送中…';
+  try {
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(f)).toString()});
+    if (!r.ok) throw new Error(r.status);
+    f.reset(); st.textContent = '已收到你的訊息，我會盡快回覆！';
+  } catch (err) {
+    st.textContent = '目前無法送出，請改用 LINE 或 Email 聯絡我。';
+  }
+});
+
+/* ---------- motion ---------- */
+const curEl = $('cur');
+addEventListener('pointermove', e => {
+  mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1;
+  curEl.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+function bindDynamic() {
+  document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+  document.querySelectorAll('a,button,.card').forEach(el => {
+    if (el.dataset.cb) return; el.dataset.cb = 1;
+    el.addEventListener('pointerenter', () => curEl.classList.add('big'));
+    el.addEventListener('pointerleave', () => curEl.classList.remove('big'));
+  });
+  document.querySelectorAll('.card,[data-tilt]').forEach(c => {
+    if (c.dataset.tb) return; c.dataset.tb = 1;
+    c.addEventListener('pointermove', e => {
+      if (reduce || e.pointerType === 'touch') return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateZ(10px)`;
+      c.style.setProperty('--gx', x*100 + '%'); c.style.setProperty('--gy', y*100 + '%');
+    });
+    c.addEventListener('pointerleave', () => c.style.transform = '');
+  });
+  document.querySelectorAll('.card[data-w]').forEach(c => c.onclick = () => openViewer(data.works[+c.dataset.w]));
+}
+bindDynamic();
+
+const b1 = $('b1'), b2 = $('b2'), hero = $('hero');
+const splits = [...document.querySelectorAll('[data-split]')];
+let heroP = 0;
+function onScroll() {
+  const h = hero.offsetHeight - innerHeight;
+  heroP = Math.min(1, Math.max(0, scrollY / h));
+  if (reduce) return;
+  b1.style.transform = `translate(${-heroP*45}vw,${-heroP*20}vh) rotate(${-heroP*12}deg)`;
+  b2.style.transform = `translate(${heroP*45}vw,${heroP*20}vh) rotate(${heroP*12}deg)`;
+  splits.forEach(s => {
+    const r = s.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, 1 - (r.top - innerHeight*.4) / (innerHeight*.55)));
+    const [a, o, c] = s.children, d = 1 - p;
+    a.style.transform = `translateX(${-d*60}%)`;
+    c.style.transform = `translateX(${d*60}%)`;
+    o.style.transform = `translateY(${d*80}%) rotate(${d*-90}deg) scale(${.4 + p*.6})`;
+  });
+}
+function fit() {
+  splits.forEach(s => {
+    s.style.fontSize = '';
+    const fs = parseFloat(getComputedStyle(s).fontSize);
+    const w = [...s.children].reduce((a, c) => a + c.scrollWidth, 0);
+    const room = s.clientWidth * (s.children[2].textContent.length > 3 ? .9 : .82);
+    if (w > room) s.style.fontSize = (fs * room / w) + 'px';
+  });
+}
+document.fonts && document.fonts.ready.then(() => { fit(); onScroll(); });
+addEventListener('resize', fit); fit();
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---------- three.js hero ---------- */
+if (window.THREE) {
+  const cv = $('gl');
+  const rn = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+  rn.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100);
+  cam.position.z = 7;
+  const grp = new THREE.Group(); sc.add(grp);
+  const geo = new THREE.IcosahedronGeometry(1.6, 1);
+  const gem = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:0x111111, metalness:.9, roughness:.25, flatShading:true})); grp.add(gem);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({color:ACCENT, transparent:true, opacity:.9})); edges.scale.setScalar(1.002); grp.add(edges);
+  const ringMat = new THREE.MeshBasicMaterial({color:ACCENT});
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6, .012, 8, 160), ringMat); ring.rotation.x = 1.2; grp.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.1, .006, 8, 160), ringMat); ring2.rotation.set(.5, .8, 0); grp.add(ring2);
+  const pg = new THREE.BufferGeometry(), N = 500, pos = new Float32Array(N*3);
+  for (let i = 0; i < N*3; i++) pos[i] = (Math.random() - .5) * 18;
+  pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(pg, new THREE.PointsMaterial({color:ACCENT, size:.025, transparent:true, opacity:.6})); sc.add(pts);
+  sc.add(new THREE.AmbientLight(0xffffff, .15));
+  const key = new THREE.PointLight(ACCENT, 3, 30); key.position.set(4, 3, 5); sc.add(key);
+  const rim = new THREE.PointLight(0xffffff, 1.2, 30); rim.position.set(-5, -2, 3); sc.add(rim);
+  const size = () => { const w = cv.clientWidth, h = cv.clientHeight; rn.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); grp.scale.setScalar(w < 600 ? .7 : 1); };
+  const ro = new ResizeObserver(size); ro.observe(cv); size();
+  let t = 0, rx = 0, ry = 0, vis = true;
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(hero);
+  const loop = () => {
+    requestAnimationFrame(loop);
+    if (!vis) return;
+    t += reduce ? 0 : .01;
+    rx += (mouse.y * .6 - rx) * .05; ry += (mouse.x * .8 - ry) * .05;
+    gem.rotation.set(rx + t*.4, ry + t*.6, 0); edges.rotation.copy(gem.rotation);
+    ring.rotation.z = t*.5; ring2.rotation.z = -t*.3;
+    grp.position.y = Math.sin(t) * .12 + heroP * 1.5;
+    grp.rotation.y = heroP * Math.PI;
+    pts.rotation.y = t * .05 + mouse.x * .1;
+    rn.render(sc, cam);
+  };
+  loop();
+}
+
+fetch('content/site.json', {cache:'no-cache'}).then(r => r.json()).then(d => { render(d); fit(); onScroll(); }).catch(err => console.error('內容載入失敗', err));
+}
+</script>
+</body>
+</html>
