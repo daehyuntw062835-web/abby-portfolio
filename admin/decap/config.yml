@@ -1,0 +1,154 @@
+# Decap CMS 後台設定
+# 上線前把下面的 repo 改成你自己的 GitHub 帳號/儲存庫名稱，例如 abbychen/portfolio
+backend:
+  name: github
+  repo: daehyuntw062835-web/abby-portfolio
+  branch: main
+  commit_messages:
+    update: "後台更新 {{slug}}"
+    uploadMedia: "上傳檔案 {{path}}"
+    deleteMedia: "刪除檔案 {{path}}"
+
+# 在自己電腦上測試後台用（npx decap-server），上線後不影響
+local_backend: true
+
+locale: zh_Hant
+site_url: /
+display_url: /
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: pages
+    label: 網站內容
+    editor: { preview: false }
+    files:
+      - name: site
+        label: 全站內容（文字、連結、作品、檔案）
+        file: content/site.json
+        format: json
+        fields:
+          - label: 搜尋引擎與分享
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { label: 網頁標題, name: title, widget: string }
+              - { label: 網站簡介, name: description, widget: text }
+
+          - label: 首頁
+            name: hero
+            widget: object
+            fields:
+              - { label: 上方大字, name: letters_top, widget: string, hint: "建議 2～3 個英文字母" }
+              - { label: 下方大字, name: letters_bottom, widget: string }
+              - { label: 名字, name: name, widget: string }
+              - { label: 簡介小字, name: tagline, widget: text }
+              - { label: 跑馬燈項目, name: marquee, widget: list, field: { label: 項目, name: item, widget: string } }
+
+          - label: 關於我
+            name: about
+            widget: object
+            fields:
+              - { label: 標題, name: heading, widget: string }
+              - { label: 內文, name: body, widget: text, hint: "空一行就是新段落" }
+              - { label: 個人照片, name: photo, widget: image, required: false }
+              - { label: 個人資料圖（點按鈕放大）, name: profile_image, widget: image, required: false }
+              - { label: 經歷標籤, name: tags, widget: list, field: { label: 標籤, name: tag, widget: string } }
+
+          - { label: 作品集簡介, name: works_intro, widget: text }
+          - label: 作品集
+            name: works
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "可拖曳調整順序。每個作品可放影片，或放多張圖片（兩者擇一，有影片就播放影片）"
+            fields:
+              - { label: 作品名稱, name: title, widget: string }
+              - { label: 類別, name: category, widget: string, required: false }
+              - { label: 期間, name: period, widget: string, required: false }
+              - { label: 地點, name: place, widget: string, required: false }
+              - { label: 說明, name: description, widget: text, required: false }
+              - { label: 封面圖, name: cover, widget: image }
+              - { label: 影片（mp4，可不填）, name: video, widget: file, required: false, default: "" }
+              - label: 作品圖片
+                name: images
+                widget: multi-images
+                required: false
+                default: []
+                hint: "按「一次上傳多張圖片」可同時選很多張；用 ← → 調整順序，✕ 移除"
+
+          - label: 文件下載（PDF、Word 等）
+            name: documents
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            hint: "放上去後，網站會出現「文件下載」區塊；沒有文件時這個區塊會自動隱藏"
+            fields:
+              - { label: 文件名稱, name: title, widget: string }
+              - { label: 說明, name: description, widget: string, required: false }
+              - { label: 檔案, name: file, widget: file }
+
+          - label: 服務項目
+            name: services
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: 名稱, name: name, widget: string }
+              - { label: 說明, name: detail, widget: string }
+
+          - label: 報價表
+            name: quotes
+            widget: list
+            summary: "{{fields.name}}｜{{fields.price}}"
+            fields:
+              - { label: 名稱, name: name, widget: string }
+              - { label: 說明, name: detail, widget: string, required: false }
+              - { label: 時間, name: duration, widget: string, required: false }
+              - { label: 價格, name: price, widget: string, hint: "例如 2,000" }
+              - { label: 單位, name: unit, widget: string, default: "NT$ 起" }
+          - { label: 報價表備註, name: quote_note, widget: string, required: false }
+
+          - label: 方案與定價
+            name: plans
+            widget: list
+            summary: "{{fields.label}}｜{{fields.price}}"
+            fields:
+              - { label: 小標, name: label, widget: string }
+              - { label: 方案名稱, name: name, widget: string }
+              - { label: 價格, name: price, widget: string }
+              - { label: 單位, name: unit, widget: string, default: "NT$ / 月" }
+              - { label: 內容, name: features, widget: list, field: { label: 項目, name: item, widget: string } }
+              - { label: 按鈕文字, name: button_text, widget: string, default: "加入 LINE 洽詢 →" }
+              - { label: 按鈕連結, name: button_link, widget: string, default: "https://line.me/R/ti/p/@600cnbtt" }
+              - { label: 亮色底（主打方案）, name: highlight, widget: boolean, default: false }
+          - { label: 方案備註, name: plan_note, widget: string, required: false }
+
+          - label: 聯絡我
+            name: contact
+            widget: object
+            fields:
+              - { label: LINE ID, name: line_id, widget: string }
+              - { label: LINE 連結, name: line_link, widget: string }
+              - { label: Email, name: email, widget: string }
+              - label: 聯繫時間
+                name: hours
+                widget: list
+                fields:
+                  - { label: 星期, name: days, widget: string }
+                  - { label: 時間, name: time, widget: string }
+              - { label: 按鈕文字, name: button_text, widget: string }
+              - label: 社群連結
+                name: socials
+                widget: list
+                required: false
+                fields:
+                  - { label: 名稱, name: name, widget: string }
+                  - { label: 連結, name: link, widget: string }
+
+          - label: 右上角按鈕
+            name: nav_button
+            widget: object
+            fields:
+              - { label: 文字, name: text, widget: string }
+              - { label: 連結, name: link, widget: string }
+          - { label: 頁尾文字, name: footer, widget: string }

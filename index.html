@@ -152,6 +152,16 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .vf button:hover{border-color:var(--ac);color:var(--ac)}
 .vf.one{visibility:hidden}
 
+/* custom pages (added from the admin) */
+.ptitle{font-size:clamp(28px,3.4vw,46px);line-height:1.2;margin:0 0 28px;font-weight:500;text-wrap:balance}
+.about.solo{grid-template-columns:minmax(0,1fr)}
+.pbody{max-width:62ch;color:#cfccc5;margin:0 0 28px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.gi{display:block;width:100%;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--bg2);cursor:pointer}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:grayscale(.3) brightness(.85)}
+.gi:hover img,.gi:focus-visible img{transform:scale(1.06);filter:none}
+.lst .row{grid-template-columns:minmax(0,1fr)}
+
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 #cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:50;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s}
@@ -160,8 +170,8 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 #contact :focus-visible{outline-color:var(--acInk)}
 
-@media(max-width:860px){.works{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about,.cgrid{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px}}
-@media(max-width:600px){.works,.plans,.svcs,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .t{display:none}.hcap{display:none}.doc{grid-template-columns:auto minmax(0,1fr)}.doc .dl{display:none}}
+@media(max-width:860px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.works{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about,.cgrid{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px}}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.works,.plans,.svcs,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .t{display:none}.hcap{display:none}.doc{grid-template-columns:auto minmax(0,1fr)}.doc .dl{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -170,7 +180,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
 <nav>
   <a class="logo" href="#hero">ABBY</a>
-  <div class="links"><a href="#about">關於我</a><a href="#works">作品集</a><a href="#services">報價表</a><a href="#plans">方案與定價</a><a href="#contact">聯絡我</a></div>
+  <div class="links" id="navLinks"><a href="#about">關於我</a><a href="#works">作品集</a><a href="#services">報價表</a><a href="#plans">方案與定價</a><a href="#contact">聯絡我</a></div>
   <a class="pill" id="navBtn" href="https://line.me/R/ti/p/@600cnbtt" target="_blank" rel="noopener">LINE 諮詢</a>
 </nav>
 
@@ -284,7 +294,9 @@ const mouse = {x:0, y:0};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => { u = String(u || '').trim(); if (!u) return '#'; if (/^(https?:|mailto:|tel:|#)/i.test(u)) return u; if (/^\/\//.test(u) || /^[a-z]+:/i.test(u)) return '#'; return u.replace(/^\.?\//, ''); };
-let data = null;
+let data = null, visWorks = [];
+const NAVL = {about:'關於我', works:'作品集', docs:'文件下載', services:'報價表', plans:'方案與定價', contact:'聯絡我'};
+const paras = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
 
 /* ---------- render from content/site.json ---------- */
 function render(d) {
@@ -300,13 +312,14 @@ function render(d) {
 
   const a = d.about || {};
   $('aHead').textContent = a.heading || '';
-  $('aBody').innerHTML = String(a.body || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
+  $('aBody').innerHTML = paras(a.body);
   if (a.photo) $('aPhoto').src = safeUrl(a.photo); else $('aPhoto').closest('.rv').hidden = true;
   $('aTags').innerHTML = (a.tags || []).map(t => `<span>${esc(t)}</span>`).join('');
   if (a.profile_image) { $('aProfile').hidden = false; $('aProfile').onclick = () => openViewer({title:'個人資料', description:'', images:[a.profile_image]}); }
 
   $('wIntro').textContent = d.works_intro || '';
-  $('works-grid').innerHTML = (d.works || []).map((w, i) => `
+  visWorks = (d.works || []).filter(w => !w.hidden);
+  $('works-grid').innerHTML = visWorks.map((w, i) => `
     <button class="card rv" type="button" data-w="${i}" aria-label="查看 ${esc(w.title)}">
       <img src="${esc(safeUrl(w.cover || (w.images||[])[0]))}" alt="" loading="lazy">
       <span class="kind">${w.video ? '影片' : (w.images||[]).length + ' 張'}</span>
@@ -344,13 +357,58 @@ function render(d) {
   if (d.nav_button) { $('navBtn').textContent = d.nav_button.text; $('navBtn').href = safeUrl(d.nav_button.link); }
   if (d.footer) $('foot').textContent = d.footer;
 
+  arrange(d);
+  splits = [...document.querySelectorAll('[data-split]')];
   bindDynamic();
+}
+
+/* ---------- section order, show / hide, custom pages (set in the admin) ---------- */
+function customSection(p, n) {
+  const s = document.createElement('section');
+  s.id = /^[a-z][\w-]*$/i.test(p.id || '') ? p.id : 'page-' + n;
+  s.className = 'band'; s.dataset.custom = '1';
+  const big = String(p.big || '').trim(), k = Math.max(0, Math.floor((big.length - 1) / 2));
+  const split = big ? `<div class="split disp" data-split aria-label="${esc(big)}"><i>${esc(big.slice(0, k))}</i><i class="o">${esc(big.charAt(k))}</i><i>${esc(big.slice(k + 1))}</i></div>` : '';
+  const kick = `<p class="kicker">${esc(p.name)}</p>`, title = p.title ? `<h3 class="ptitle">${esc(p.title)}</h3>` : '';
+  let body = '';
+  if (p.template === 'list') {
+    body = `<div class="rv">${kick}${title}</div><div class="svc lst rv">${(p.items || []).filter(x => x && (x.title || x.text)).map(x => `<div class="row"><div><h4>${esc(x.title)}</h4>${x.text ? `<p>${esc(x.text)}</p>` : ''}</div></div>`).join('')}</div>`;
+  } else if (p.template === 'gallery') {
+    body = `<div class="rv">${kick}${title}${p.body ? `<div class="pbody">${paras(p.body)}</div>` : ''}</div><div class="gal">${(p.images || []).map((src, i) => `<button class="gi rv" type="button" data-gp="${n}" data-gi="${i}" aria-label="查看 ${esc(p.name)} 第 ${i + 1} 張"><img src="${esc(safeUrl(src))}" alt="" loading="lazy"></button>`).join('')}</div>`;
+  } else {
+    body = `<div class="about${p.image ? '' : ' solo'}">${p.image ? `<div class="rv"><div class="photo"><img src="${esc(safeUrl(p.image))}" alt="" loading="lazy"></div></div>` : ''}<div class="rv">${kick}${title}<div class="pbody">${paras(p.body)}</div></div></div>`;
+  }
+  s.innerHTML = `<div class="wrap">${split}${body}</div>`;
+  return s;
+}
+function arrange(d) {
+  const pages = Array.isArray(d.pages) ? d.pages : [];
+  const L = (Array.isArray(d.layout) ? d.layout : []).filter(x => x && x.id);
+  for (const id of Object.keys(NAVL)) if (!L.some(x => x.id === id)) L.push({id, show:true});
+  pages.forEach(p => { if (!L.some(x => x.id === p.id)) L.push({id:p.id, show:true}); });
+  document.querySelectorAll('section[data-custom]').forEach(s => s.remove());
+  const main = document.querySelector('main'), links = [];
+  let prev = 'hero';
+  L.forEach(l => {
+    let sec = null, label = '';
+    if (NAVL[l.id]) { sec = $(l.id); label = NAVL[l.id]; }
+    else { const n = pages.findIndex(p => p.id === l.id); if (n < 0) return; sec = customSection(pages[n], n); label = pages[n].name; }
+    if (!sec) return;
+    main.append(sec);
+    const show = l.show !== false && !(l.id === 'docs' && !(d.documents || []).length);
+    sec.hidden = !show;
+    if (!show) return;
+    sec.style.paddingTop = (prev === 'hero' || prev === 'contact' || l.id === 'contact') ? '' : '0';
+    prev = l.id;
+    if (label) links.push(`<a href="#${esc(sec.id)}">${esc(label)}</a>`);
+  });
+  $('navLinks').innerHTML = links.join('');
 }
 
 /* ---------- viewer (gallery / video) ---------- */
 const dlg = $('viewer'), strip = $('vStrip');
 let cur = 0, total = 0;
-function openViewer(w) {
+function openViewer(w, start = 0) {
   $('vTitle').textContent = w.title || '';
   $('vDesc').textContent = [w.period, w.place].filter(Boolean).join(' · ') + (w.description ? (w.period || w.place ? '　' : '') + w.description : '');
   const imgs = w.images || [];
@@ -362,6 +420,7 @@ function openViewer(w) {
   updCount();
   if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   strip.scrollLeft = 0; document.body.style.overflow = 'hidden';
+  if (start > 0 && start < total) { cur = start; strip.scrollLeft = start * strip.clientWidth; updCount(); }
 }
 function closeViewer() { strip.querySelectorAll('video').forEach(v => v.pause()); dlg.close ? dlg.close() : dlg.removeAttribute('open'); }
 dlg.addEventListener('close', () => { if (dlg.open) return; document.body.style.overflow = ''; strip.innerHTML = ''; });
@@ -410,12 +469,13 @@ function bindDynamic() {
     });
     c.addEventListener('pointerleave', () => c.style.transform = '');
   });
-  document.querySelectorAll('.card[data-w]').forEach(c => c.onclick = () => openViewer(data.works[+c.dataset.w]));
+  document.querySelectorAll('.card[data-w]').forEach(c => c.onclick = () => openViewer(visWorks[+c.dataset.w]));
+  document.querySelectorAll('.gi[data-gp]').forEach(c => c.onclick = () => { const p = data.pages[+c.dataset.gp]; openViewer({title:p.title || p.name, description:'', images:p.images}, +c.dataset.gi); });
 }
 bindDynamic();
 
 const b1 = $('b1'), b2 = $('b2'), hero = $('hero');
-const splits = [...document.querySelectorAll('[data-split]')];
+let splits = [...document.querySelectorAll('[data-split]')];
 let heroP = 0;
 function onScroll() {
   const h = hero.offsetHeight - innerHeight;
