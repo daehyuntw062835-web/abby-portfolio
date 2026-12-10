@@ -6,16 +6,31 @@
   "hero": {
     "letters_top": "AB",
     "letters_bottom": "BY",
-    "name": "陳思羽 Abby",
+    "name": "陳思羽 Abby Chen",
     "tagline": "平面設計／攝影／設計家教。名片、海報、DM、行銷圖文、官網 banner、EDM、菜單。",
-    "marquee": ["平面設計", "商業攝影", "人像攝影", "設計家教", "網路行銷圖文", "短影音"]
+    "marquee": [
+      "平面設計",
+      "商業攝影",
+      "人像攝影",
+      "設計家教",
+      "網路行銷圖文",
+      "短影音"
+    ]
   },
   "about": {
     "heading": "用設計與攝影，幫你把想說的事說清楚。",
     "body": "我是陳思羽，擔任美編設計約 4～5 年的工作經歷。期間待過不同產業，有文創產業、房地產行銷產業、口罩設計產業、甜點餐飲產業、居家品牌以及醫美產業，目前也有個人接案與個人短影音 IP 經營，希望能利用我的專長，幫助您完成工作。\n\n擅長平面設計、攝影，目前也正自我學習短影音拍攝及剪輯。雖然工作資歷不深，我希望可以幫助到每一位無論是工作或課業需求、甚至是想學習新技能的您。",
     "photo": "/uploads/profile.jpg",
     "profile_image": "/uploads/profile-card.png",
-    "tags": ["文創", "房地產行銷", "口罩設計", "甜點餐飲", "居家品牌", "醫美", "短影音 IP"]
+    "tags": [
+      "文創",
+      "房地產行銷",
+      "口罩設計",
+      "甜點餐飲",
+      "居家品牌",
+      "醫美",
+      "短影音 IP"
+    ]
   },
   "works_intro": "歡迎來到我的作品集！您可在此看到我的精選工作成果，誠摯邀請您一同探索，並深入了解我的設計。",
   "works": [
@@ -48,24 +63,71 @@
       "cover": "/uploads/cover-2020.jpg",
       "video": "",
       "images": [
-        "/uploads/cover-2020.jpg", "/uploads/2020-02.jpg", "/uploads/2020-03.jpg", "/uploads/2020-04.jpg", "/uploads/2020-05.jpg",
-        "/uploads/2020-06.jpg", "/uploads/2020-07.jpg", "/uploads/2020-08.jpg", "/uploads/2020-09.jpg", "/uploads/2020-10.jpg",
-        "/uploads/2020-11.jpg", "/uploads/2020-12.jpg", "/uploads/2020-13.jpg", "/uploads/2020-14.jpg", "/uploads/2020-15.jpg",
-        "/uploads/2020-16.jpg", "/uploads/2020-17.jpg", "/uploads/2020-18.jpg", "/uploads/2020-19.jpg", "/uploads/2020-20.jpg",
-        "/uploads/2020-21.jpg", "/uploads/2020-22.jpg", "/uploads/2020-23.jpg", "/uploads/2020-24.jpg", "/uploads/2020-25.jpg"
+        "/uploads/cover-2020.jpg",
+        "/uploads/2020-02.jpg",
+        "/uploads/2020-03.jpg",
+        "/uploads/2020-04.jpg",
+        "/uploads/2020-05.jpg",
+        "/uploads/2020-06.jpg",
+        "/uploads/2020-07.jpg",
+        "/uploads/2020-08.jpg",
+        "/uploads/2020-09.jpg",
+        "/uploads/2020-10.jpg",
+        "/uploads/2020-11.jpg",
+        "/uploads/2020-12.jpg",
+        "/uploads/2020-13.jpg",
+        "/uploads/2020-14.jpg",
+        "/uploads/2020-15.jpg",
+        "/uploads/2020-16.jpg",
+        "/uploads/2020-17.jpg",
+        "/uploads/2020-18.jpg",
+        "/uploads/2020-19.jpg",
+        "/uploads/2020-20.jpg",
+        "/uploads/2020-21.jpg",
+        "/uploads/2020-22.jpg",
+        "/uploads/2020-23.jpg",
+        "/uploads/2020-24.jpg",
+        "/uploads/2020-25.jpg"
       ]
     }
   ],
   "documents": [],
   "services": [
-    { "name": "平面設計", "detail": "名片、海報、DM、網路行銷圖文、官網 banner、EDM、菜單等" },
-    { "name": "家教課程", "detail": "基礎設計概念與技巧" },
-    { "name": "平面攝影", "detail": "人像、商業攝影" }
+    {
+      "name": "平面設計",
+      "detail": "名片、海報、DM、網路行銷圖文、官網 banner、EDM、菜單等"
+    },
+    {
+      "name": "家教課程",
+      "detail": "基礎設計概念與技巧"
+    },
+    {
+      "name": "平面攝影",
+      "detail": "人像、商業攝影"
+    }
   ],
   "quotes": [
-    { "name": "印刷品設計外包", "detail": "名片、海報、DM、菜單等", "duration": "1 小時", "price": "2,000", "unit": "NT$ 起" },
-    { "name": "網路圖文設計外包", "detail": "網路行銷圖文、官網 banner、EDM", "duration": "1 小時", "price": "2,000", "unit": "NT$ 起" },
-    { "name": "一對一設計指導", "detail": "基礎設計概念與技巧", "duration": "1 小時 30 分", "price": "650", "unit": "NT$ 起" }
+    {
+      "name": "印刷品設計外包",
+      "detail": "名片、海報、DM、菜單等",
+      "duration": "1 小時",
+      "price": "2,000",
+      "unit": "NT$ 起"
+    },
+    {
+      "name": "網路圖文設計外包",
+      "detail": "網路行銷圖文、官網 banner、EDM",
+      "duration": "1 小時",
+      "price": "2,000",
+      "unit": "NT$ 起"
+    },
+    {
+      "name": "一對一設計指導",
+      "detail": "基礎設計概念與技巧",
+      "duration": "1 小時 30 分",
+      "price": "650",
+      "unit": "NT$ 起"
+    }
   ],
   "quote_note": "*詳細報價請依照聯繫後實際報價為主",
   "plans": [
@@ -74,7 +136,10 @@
       "name": "包月設計",
       "price": "18,000",
       "unit": "NT$ / 月",
-      "features": ["名片、海報、DM、菜單等印刷品", "有效期為 1 個月"],
+      "features": [
+        "名片、海報、DM、菜單等印刷品",
+        "有效期為 1 個月"
+      ],
       "button_text": "加入 LINE 洽詢 →",
       "button_link": "https://line.me/R/ti/p/@600cnbtt",
       "highlight": true
@@ -84,7 +149,10 @@
       "name": "包月設計",
       "price": "15,000",
       "unit": "NT$ / 月",
-      "features": ["網路行銷圖文、官網 banner、EDM 等數位圖檔需求者", "有效期為 1 個月"],
+      "features": [
+        "網路行銷圖文、官網 banner、EDM 等數位圖檔需求者",
+        "有效期為 1 個月"
+      ],
       "button_text": "加入 LINE 洽詢 →",
       "button_link": "https://line.me/R/ti/p/@600cnbtt",
       "highlight": false
@@ -96,15 +164,30 @@
     "line_link": "https://line.me/R/ti/p/@600cnbtt",
     "email": "daehyuntw0628@gmail.com",
     "hours": [
-      { "days": "Mon – Fri", "time": "7:00 – 21:00" },
-      { "days": "Saturday", "time": "11:00 – 18:00" }
+      {
+        "days": "Mon – Fri",
+        "time": "7:00 – 21:00"
+      },
+      {
+        "days": "Saturday",
+        "time": "11:00 – 18:00"
+      }
     ],
     "button_text": "用 LINE 跟我聊聊 →",
     "socials": [
-      { "name": "Instagram", "link": "https://www.instagram.com/oohimac/" },
-      { "name": "Facebook", "link": "https://www.facebook.com/oohimac" }
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/oohimac/"
+      },
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/oohimac"
+      }
     ]
   },
-  "nav_button": { "text": "LINE 諮詢", "link": "https://line.me/R/ti/p/@600cnbtt" },
+  "nav_button": {
+    "text": "LINE 諮詢",
+    "link": "https://line.me/R/ti/p/@600cnbtt"
+  },
   "footer": "© 2026 Abby's Portfolio · 平面設計／攝影"
 }
