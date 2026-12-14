@@ -307,14 +307,22 @@ function norm() {
 function allPaths(o, out = new Set()) { if (typeof o === 'string') { if (o.startsWith(MEDIA + '/')) out.add(o); } else if (o && typeof o === 'object') Object.values(o).forEach(v => allPaths(v, out)); return out; }
 const b64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
 
+/* 抓 main 最新的版本號；GitHub 偶爾會回傳比我們剛發佈的還舊的版本號，這時以我們的為準 */
+async function latestHead() {
+ const ref = await gh('GET', `/repos/${REPO}/git/ref/heads/${BRANCH}`);
+ const head = ref.object.sha;
+ if (head === BASE.sha) return head;
+ const cmp = await gh('GET', `/repos/${REPO}/compare/${head}...${BASE.sha}`).catch(() => null);
+ return cmp && cmp.status === 'ahead' ? BASE.sha : head;
+}
+
 async function publish() {
  if (!dirty) { toast('目前沒有需要發佈的修改'); return; }
  const untitled = D.works.filter(w => !String(w.title || '').trim()).length;
  if (untitled && !confirm(`有 ${untitled} 本作品還沒填名稱，確定要發佈嗎？`)) return;
  busy('正在發佈…', '請不要關閉這個頁面');
  try {
-  const ref = await gh('GET', `/repos/${REPO}/git/ref/heads/${BRANCH}`);
-  const head = ref.object.sha;
+  let head = await latestHead();
   if (head !== BASE.sha) {
    const remote = await gh('GET', `/repos/${REPO}/contents/${FILE}?ref=${head}`, null, RAW);
    if (remote !== BASE.text) {
@@ -323,20 +331,39 @@ async function publish() {
     busy('正在發佈…', '請不要關閉這個頁面');
    }
   }
-  const commit = await gh('GET', `/repos/${REPO}/git/commits/${head}`);
   const used = allPaths(D);
   const ups = [...pending.entries()].filter(([p]) => used.has(p));
-  const tree = [];
+  const files = [];
   let n = 0;
   const queue = ups.slice();
-  const worker = async () => { while (queue.length) { const [p, f] = queue.shift(); const blob = await gh('POST', `/repos/${REPO}/git/blobs`, {content: await b64(f), encoding: 'base64'}); tree.push({path: p.replace(/^\//, ''), mode: '100644', type: 'blob', sha: blob.sha}); busy('正在上傳檔案…', `${++n} / ${ups.length}`); } };
+  const worker = async () => { while (queue.length) { const [p, f] = queue.shift(); const blob = await gh('POST', `/repos/${REPO}/git/blobs`, {content: await b64(f), encoding: 'base64'}); files.push({path: p.replace(/^\//, ''), mode: '100644', type: 'blob', sha: blob.sha}); busy('正在上傳檔案…', `${++n} / ${ups.length}`); } };
   if (ups.length) { busy('正在上傳檔案…', `0 / ${ups.length}`); await Promise.all([worker(), worker(), worker()]); busy('正在發佈…', '請不要關閉這個頁面'); }
   const clean = JSON.parse(JSON.stringify(D, (k, v) => k === '_new' ? undefined : v));
   const json = JSON.stringify(clean, null, 2) + '\n';
-  tree.push({path: FILE, mode: '100644', type: 'blob', content: json});
-  const t = await gh('POST', `/repos/${REPO}/git/trees`, {base_tree: commit.tree.sha, tree});
-  const c = await gh('POST', `/repos/${REPO}/git/commits`, {message: '後台更新網站內容' + (ups.length ? `（新增 ${ups.length} 個檔案）` : ''), tree: t.sha, parents: [head]});
-  await gh('PATCH', `/repos/${REPO}/git/refs/heads/${BRANCH}`, {sha: c.sha});
+  /* GitHub 剛更新完有時會回傳舊的版本號，造成「不是最新」而失敗：自動重新抓最新的再試，最多 4 次 */
+  let c;
+  for (let i = 0; ; i++) {
+   const commit = await gh('GET', `/repos/${REPO}/git/commits/${head}`);
+   const t = await gh('POST', `/repos/${REPO}/git/trees`, {base_tree: commit.tree.sha, tree: [...files, {path: FILE, mode: '100644', type: 'blob', content: json}]});
+   c = await gh('POST', `/repos/${REPO}/git/commits`, {message: '後台更新網站內容' + (ups.length ? `（新增 ${ups.length} 個檔案）` : ''), tree: t.sha, parents: [head]});
+   try { await gh('PATCH', `/repos/${REPO}/git/refs/heads/${BRANCH}`, {sha: c.sha}); break; }
+   catch (e) {
+    if (e.status !== 422 || i >= 3) throw e;
+    busy('正在發佈…', '網站剛更新過，重新同步中…');
+    await new Promise(r => setTimeout(r, 1500 * (i + 1)));
+    const prev = head;
+    head = await latestHead();
+    if (head === prev) continue;
+    if (head !== BASE.sha) {
+     const remote = await gh('GET', `/repos/${REPO}/contents/${FILE}?ref=${head}`, null, RAW);
+     if (remote !== BASE.text && remote !== json) {
+      busy(null);
+      if (!confirm('發佈的同時，網站內容在別的地方被改過。\n\n按「確定」：用你現在這份覆蓋。\n按「取消」：先不發佈。')) return;
+      busy('正在發佈…', '請不要關閉這個頁面');
+     }
+    }
+   }
+  }
   BASE = {sha: c.sha, text: json, date: new Date().toISOString()};
   ups.forEach(([p]) => pending.delete(p));
   dirty = false; busy(null); state(); refresh();
