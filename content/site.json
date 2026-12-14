@@ -268,38 +268,38 @@
   "services": [
     {
       "name": "平面設計",
-      "detail": "名片、海報、DM、網路行銷圖文、官網 banner、EDM、菜單等"
+      "detail": "名片、海報、DM、網路行銷圖文、官網素材、投廣圖等"
     },
     {
-      "name": "家教課程",
+      "name": "教學課程",
       "detail": "基礎設計概念與技巧"
     },
     {
-      "name": "平面攝影",
-      "detail": "人像、商業攝影"
+      "name": "短影音剪輯",
+      "detail": "品牌IP經營、腳本撰寫、拍攝剪輯"
     }
   ],
   "quotes": [
     {
       "name": "印刷品設計外包",
-      "detail": "名片、海報、DM、菜單等",
-      "duration": "1 小時",
-      "price": "2,000",
-      "unit": "NT$ 起"
+      "detail": "各式印刷品等（不含印刷費）",
+      "duration": "1 式",
+      "price": "",
+      "unit": "NT$ 2000 起"
     },
     {
       "name": "網路圖文設計外包",
-      "detail": "網路行銷圖文、官網 banner、EDM",
-      "duration": "1 小時",
-      "price": "2,000",
-      "unit": "NT$ 起"
+      "detail": "網路行銷圖文、官網素材、投廣圖等",
+      "duration": "1 張",
+      "price": "",
+      "unit": "NT$ 1000 起"
     },
     {
       "name": "一對一設計指導",
       "detail": "基礎設計概念與技巧",
-      "duration": "1 小時 30 分",
-      "price": "650",
-      "unit": "NT$ 起"
+      "duration": "1 小時 ",
+      "price": "",
+      "unit": "NT$ 800 起"
     }
   ],
   "quote_note": "*詳細報價請依照聯繫後實際報價為主",
