@@ -7,11 +7,10 @@
     "letters_top": "AB",
     "letters_bottom": "BY",
     "name": "陳思羽 Abby Chen",
-    "tagline": "平面設計／社群經營／短影音剪輯\n名片、海報、DM、行銷圖文、官網 banner、EDM、菜單。",
+    "tagline": "平面設計／社群經營／短影音剪輯\n名片、海報、DM、行銷圖文、官網素材、EDM、各式印刷品。",
     "marquee": [
       "平面設計",
       "短影音剪輯",
-      "人像攝影",
       "設計教學",
       "網路行銷經營",
       "短影音拍攝/剪輯"
@@ -32,7 +31,7 @@
       "短影音 IP"
     ]
   },
-  "works_intro": "歡迎來到我的作品集！您可在此看到我的精選工作成果，誠摯邀請您一同探索，並深入了解我的設計。",
+  "works_intro": "歡迎來到我的作品集！您可在此看到我的精選工作成果\n誠摯邀請您一同探索，並深入了解我的設計。\n（2026年籌備中）",
   "works": [
     {
       "title": "2024–2025 作品集",
@@ -122,7 +121,7 @@
       "period": "2022 年 10 月",
       "place": "",
       "description": "自費上攝影課與自己練習拍攝人像攝影，每一次的拍攝，都希望能捕捉到模特兒最美的那一瞬間。",
-      "cover": "/uploads/portrait-01.jpg",
+      "cover": "/uploads/portrait-33.jpg",
       "video": "",
       "images": [
         "/uploads/portrait-01.jpg",
@@ -166,9 +165,10 @@
       "period": "2022 年 2 月～2023 年 1 月",
       "place": "",
       "description": "2022 年來到法米法式甜點任職社群美編，每一個新品甜點從拍攝到設計一手包辦，並於社群網站發布與行銷（限時動態曝光）。",
-      "cover": "/uploads/2022-03.jpg",
+      "cover": "/uploads/2022-24.jpg",
       "video": "",
       "images": [
+        "/uploads/2022-24.jpg",
         "/uploads/2022-01.jpg",
         "/uploads/2022-02.jpg",
         "/uploads/2022-03.jpg",
@@ -191,8 +191,7 @@
         "/uploads/2022-20.jpg",
         "/uploads/2022-21.jpg",
         "/uploads/2022-22.jpg",
-        "/uploads/2022-23.jpg",
-        "/uploads/2022-24.jpg"
+        "/uploads/2022-23.jpg"
       ]
     },
     {
@@ -363,5 +362,32 @@
     "text": "LINE 諮詢",
     "link": "https://line.me/R/ti/p/@600cnbtt"
   },
-  "footer": "© 2026 Abby's Portfolio · 平面設計／攝影"
+  "footer": "© 2026 Abby's Portfolio · 平面設計／攝影",
+  "pages": [],
+  "layout": [
+    {
+      "id": "about",
+      "show": true
+    },
+    {
+      "id": "works",
+      "show": true
+    },
+    {
+      "id": "docs",
+      "show": true
+    },
+    {
+      "id": "services",
+      "show": true
+    },
+    {
+      "id": "plans",
+      "show": true
+    },
+    {
+      "id": "contact",
+      "show": true
+    }
+  ]
 }
