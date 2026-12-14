@@ -172,7 +172,6 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
 @media(max-width:860px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.works{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about,.cgrid{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px}}
 @media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.works,.plans,.svcs,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .t{display:none}.hcap{display:none}.doc{grid-template-columns:auto minmax(0,1fr)}.doc .dl{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -288,7 +287,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false; /* 動畫一律播放，不理會系統的「減少動態效果」 */
 const ACCENT = '#dbfff9';
 const mouse = {x:0, y:0};
 const $ = id => document.getElementById(id);
