@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Abby's Portfolio｜平面設計・攝影",
-    "description": "陳思羽 Abby 的作品集：平面設計、商業與人像攝影、設計家教。名片、海報、DM、網路行銷圖文、官網 banner、EDM、菜單設計。"
+    "description": "陳思羽 Abby 的作品集：平面設計、商業與人像攝影、設計教學。名片、海報、DM、網路行銷圖文、官網素材、投廣圖等。"
   },
   "hero": {
     "letters_top": "AB",
@@ -382,7 +382,7 @@
     },
     {
       "id": "docs",
-      "show": true
+      "show": false
     },
     {
       "id": "services",
@@ -390,7 +390,7 @@
     },
     {
       "id": "plans",
-      "show": true
+      "show": false
     },
     {
       "id": "contact",
