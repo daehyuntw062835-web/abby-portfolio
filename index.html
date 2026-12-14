@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abby's Portfolio｜平面設計・攝影</title>
-<meta name="claude:search" content="A dark, premium 3D interactive portfolio website for a graphic designer and photographer. Visitors scroll through giant split typography and a rotating 3D gem, open portfolio galleries and videos, read service prices and monthly plans with LINE buttons, and leave a message. Black with an ice-mint accent, like an agency or personal portfolio site.">
+<meta name="claude:search" content="A dark, premium 3D interactive portfolio website for a graphic designer and photographer. Visitors scroll through giant split typography and a rotating 3D gem, open portfolio galleries and videos, read service prices and monthly plans with LINE buttons, and leave a message. Deep cosmic brown with a light beige accent, like an agency or personal portfolio site.">
 <meta name="description" content="陳思羽 Abby 的作品集：平面設計、商業與人像攝影、設計家教。">
 <meta property="og:title" content="Abby's Portfolio｜平面設計・攝影">
 <meta property="og:image" content="uploads/cover-2024-2025.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23dbfff9'%3EAB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321170f'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23e8d6b8'%3EAB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet confidence of a designer's studio at night — sparse, precise, a little playful.
    IDEA: a printed specimen sheet come alive — giant letters of her name split apart as you scroll.
-   PICTURE: a faceted black 3D gem with ice-mint edges floating between the letters, turning toward the cursor.
-   COLOUR and TYPE: near-black #0a0a0a fields, warm off-white ink, one accent #dbfff9 (ice mint); Syne 800 + Noto Sans TC.
+   PICTURE: a faceted brown 3D gem with beige edges floating between the letters, turning toward the cursor.
+   COLOUR and TYPE: cosmic deep-brown #21170f fields, warm cream ink, one accent #e8d6b8 (light beige); Syne 800 + Noto Sans TC.
    LAYOUT: full-bleed bands, oversized type at the edges, content in a 1240px column, stacks below 600px. */
-:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#121212;--ink:#f2efe8;--mute:#8d8a84;--line:#262626;--ac:#dbfff9;--acInk:#0a0a0a;--glow:0 0 38px rgba(219,255,249,.55)}
+:root{color-scheme:dark;--bg:#21170f;--bg2:#2d2018;--ink:#f1e6d2;--mute:#a3927d;--line:#47362a;--ac:#e8d6b8;--acInk:#21170f;--glow:0 0 38px rgba(232,214,184,.5)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -58,7 +58,7 @@ section{position:relative}
 
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
 .about h3{font-size:clamp(28px,3.4vw,46px);line-height:1.2;margin:0 0 28px;font-weight:500;text-wrap:balance}
-.about p{margin:0 0 18px;color:#cfccc5;max-width:62ch}
+.about p{margin:0 0 18px;color:#d9cab3;max-width:62ch}
 .photo{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--bg2)}
 .photo img{width:100%;height:100%;object-fit:cover}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
@@ -73,7 +73,7 @@ section{position:relative}
 .card .meta{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(transparent,rgba(0,0,0,.88));transform:translateZ(40px)}
 .card .meta b{display:block;font-size:20px;font-weight:500}
 .card .meta small{color:var(--ac);font-size:13px}
-.card .kind{position:absolute;top:16px;right:16px;padding:4px 12px;border-radius:99px;background:rgba(10,10,10,.7);backdrop-filter:blur(6px);font-size:12px;color:var(--ac)}
+.card .kind{position:absolute;top:16px;right:16px;padding:4px 12px;border-radius:99px;background:rgba(33,23,15,.7);backdrop-filter:blur(6px);font-size:12px;color:var(--ac)}
 .card .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 45%);opacity:0;transition:opacity .4s}
 .card:hover .glare{opacity:1}
 @media(min-width:861px){.works>:nth-child(3n+2){margin-top:60px}}
@@ -98,7 +98,7 @@ section{position:relative}
 .row .p small{font:400 13px "Noto Sans TC";color:var(--mute);margin-left:4px}
 
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.plan{position:relative;border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3vw,44px);background:linear-gradient(160deg,#151515,#0c0c0c);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.plan{position:relative;border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3vw,44px);background:linear-gradient(160deg,#31231a,#1e150e);overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
 .plan:hover{border-color:var(--ac)}
 .plan.hot{background:var(--ac);color:var(--acInk);border-color:var(--ac)}
 .plan .tag{font-size:13px;opacity:.7}
@@ -115,10 +115,13 @@ section{position:relative}
 .info{display:grid;gap:22px;align-content:start}
 .info h5{margin:0 0 4px;font-size:13px;font-weight:500;opacity:.65}
 .info p{margin:0}
-.info a{text-decoration:none;border-bottom:1px solid rgba(10,10,10,.3)}
+.info a{text-decoration:none;border-bottom:1px solid rgba(33,23,15,.3)}
 .hrs{display:grid;grid-template-columns:auto auto;gap:2px 18px;justify-content:start}
 .soc{display:flex;flex-wrap:wrap;gap:10px}
-.soc a{border:1px solid rgba(10,10,10,.35);border-radius:99px;padding:6px 16px;min-height:36px;display:inline-flex;align-items:center}
+.soc a{border:1px solid rgba(33,23,15,.35);border-radius:99px;padding:6px 16px;min-height:36px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:background .3s,color .3s}
+.soc a:hover,.soc a:focus-visible{background:var(--acInk);color:var(--ac)}
+.soc svg{width:18px;height:18px;flex:none}
+.lineic{width:22px;height:22px;flex:none}
 #contact .pill{background:var(--acInk);color:var(--ac);justify-self:start}
 form{display:grid;gap:14px;background:var(--bg);color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,36px)}
 form h4{margin:0 0 4px;font-size:22px;font-weight:500}
@@ -130,10 +133,10 @@ input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px;border
 form .pill{justify-self:start}
 .status{margin:0;font-size:14px;min-height:1.5em;color:var(--ac)}
 .hp{position:absolute;left:-9999px}
-footer{background:var(--ac);color:var(--acInk);padding:24px 0;font-size:13px;border-top:1px solid rgba(10,10,10,.12)}
+footer{background:var(--ac);color:var(--acInk);padding:24px 0;font-size:13px;border-top:1px solid rgba(33,23,15,.12)}
 
 /* viewer */
-dialog{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(6,6,6,.96);color:var(--ink)}
+dialog{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(30,21,14,.96);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 .vw{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
 .vh{display:flex;align-items:flex-start;gap:20px;padding:18px max(4vw,16px)}
@@ -155,7 +158,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 /* custom pages (added from the admin) */
 .ptitle{font-size:clamp(28px,3.4vw,46px);line-height:1.2;margin:0 0 28px;font-weight:500;text-wrap:balance}
 .about.solo{grid-template-columns:minmax(0,1fr)}
-.pbody{max-width:62ch;color:#cfccc5;margin:0 0 28px}
+.pbody{max-width:62ch;color:#d9cab3;margin:0 0 28px}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
 .gi{display:block;width:100%;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--bg2);cursor:pointer}
 .gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:grayscale(.3) brightness(.85)}
@@ -164,9 +167,24 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-#cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:50;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s}
-#cur.big{width:70px;height:70px;margin:-35px 0 0 -35px}
-@media(hover:none){#cur{display:none}}
+/* 宇宙游標：旋轉的星星 + 跟在後面的軌道環（有一顆小月亮繞著轉）+ 移動時灑出星塵 */
+@media(hover:hover) and (pointer:fine){html,body,a,button,.card,.gi,label{cursor:none}input,textarea,select{cursor:text}}
+#cur,#ring,.dust{position:fixed;left:0;top:0;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .3s}
+#cur.on,#ring.on{opacity:1}
+#cur{z-index:52}
+#cur .star{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;color:var(--ac);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#cur .star svg{width:100%;height:100%;display:block;animation:spin 5s linear infinite}
+#cur.big .star{transform:scale(1.5)}
+#cur.big .star svg{animation-duration:1.6s}
+#ring{z-index:51;width:38px;height:38px;margin:-19px 0 0 -19px;transition:opacity .3s,width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1),margin .4s cubic-bezier(.2,.8,.2,1)}
+#ring.on{opacity:.75}
+#ring .orb{position:absolute;inset:0;border:1px solid var(--ac);border-radius:50%;animation:spin 3.2s linear infinite}
+#ring .orb::after{content:'';position:absolute;top:-3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ac)}
+#ring.big{width:72px;height:72px;margin:-36px 0 0 -36px;opacity:1}
+.dust{z-index:50;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:var(--ac);opacity:1;animation:dust .9s ease-out forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dust{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
+@media(hover:none),(pointer:coarse){#cur,#ring,.dust{display:none}}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 #contact :focus-visible{outline-color:var(--acInk)}
 
@@ -175,7 +193,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
-<div id="cur" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"><span class="star"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.7 10.4 12 12-7.3 1.6-11.2 5.5-12 12-.8-6.5-4.7-10.4-12-12C7.3 10.4 11.2 6.5 12 0z" fill="currentColor"/></svg></span></div><div id="ring" aria-hidden="true"><i class="orb"></i></div>
 
 <nav>
   <a class="logo" href="#hero">ABBY</a>
@@ -215,7 +233,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   <div class="wrap">
     <div class="split disp" data-split aria-label="Works"><i>W</i><i class="o">O</i><i>RKS</i></div>
     <p class="kicker rv">平面設計作品</p>
-    <p class="rv" id="wIntro" style="max-width:62ch;color:#cfccc5;margin:0 0 36px"></p>
+    <p class="rv" id="wIntro" style="max-width:62ch;color:#d9cab3;margin:0 0 36px"></p>
     <div class="works" id="works-grid"></div>
   </div>
 </section>
@@ -288,7 +306,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 <script>
 {
 const reduce = false; /* 動畫一律播放，不理會系統的「減少動態效果」 */
-const ACCENT = '#dbfff9';
+const ACCENT = '#e8d6b8';
 const mouse = {x:0, y:0};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -298,6 +316,30 @@ const NAVL = {about:'關於我', works:'作品集', docs:'文件下載', service
 const paras = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
 
 /* ---------- render from content/site.json ---------- */
+/* 社群圖示：依連結網址或名稱自動判斷平台 */
+const SOC_ICON = {
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
+  facebook:  '<path d="M15.5 3.5H14c-2.5 0-4 1.6-4 4.2V10H7.5v3.5H10V21h3.6v-7.5h2.7l.5-3.5h-3.2V8.2c0-.8.4-1.2 1.2-1.2h1.7z" fill="currentColor" stroke="none"/>',
+  threads:   '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/>',
+  youtube:   '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
+  tiktok:    '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.3 5 4.5"/>',
+  line:      '<path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1l-.4 2.7 3.9-2.8c3.9-.6 7-3.5 7-7C21 6.7 17 3.5 12 3.5z"/>',
+  behance:   '<text x="12" y="17" text-anchor="middle" font-size="14" letter-spacing="-.5" font-weight="800" font-family="Arial,sans-serif" fill="currentColor" stroke="none">Bē</text>',
+  x:         '<path d="M4 4l16 16M20 4L4 20"/>',
+  linkedin:  '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/>',
+  pinterest: '<circle cx="12" cy="12" r="9"/><path d="M10.5 20l1.6-7.5M10 12.5c-.6-2.6.9-4.8 3-4.8 1.9 0 3 1.4 3 3.1 0 2.4-1.3 4.2-3 4.2-.9 0-1.6-.6-1.5-1.5"/>',
+  mail:      '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/>',
+  link:      '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>'};
+const LINE_ICON = '<svg class="lineic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.5 0-10 3.6-10 8 0 4 3.5 7.3 8.3 7.9l-.5 3c-.1.5.4.8.8.5l4.3-3.2c4.3-.8 7.1-4.1 7.1-8.2 0-4.4-4.5-8-10-8z" fill="currentColor"/><text x="12" y="12.9" text-anchor="middle" font-size="5.6" font-weight="800" font-family="Arial,sans-serif" fill="var(--acInk)">LINE</text></svg>';
+function socIcon(s) {
+  const t = (String(s.link || '') + ' ' + String(s.name || '')).toLowerCase();
+  const k = /instagram|instagr\.am|\big\b/.test(t) ? 'instagram' : /facebook|fb\.com|fb\.me|臉書/.test(t) ? 'facebook'
+    : /threads/.test(t) ? 'threads' : /youtube|youtu\.be/.test(t) ? 'youtube' : /tiktok|抖音/.test(t) ? 'tiktok'
+    : /line\.me|lin\.ee|\bline\b/.test(t) ? 'line' : /behance/.test(t) ? 'behance' : /linkedin/.test(t) ? 'linkedin'
+    : /pinterest|pin\.it/.test(t) ? 'pinterest' : /twitter|x\.com|\bx\b/.test(t) ? 'x' : /mailto:|e-?mail|信箱/.test(t) ? 'mail' : 'link';
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SOC_ICON[k]}</svg>`;
+}
+
 function render(d) {
   data = d;
   if (d.seo?.title) document.title = d.seo.title;
@@ -350,9 +392,9 @@ function render(d) {
   $('cLine').textContent = c.line_id || ''; $('cLine').href = safeUrl(c.line_link);
   $('cMail').innerHTML = c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : '';
   $('cHours').innerHTML = (c.hours || []).map(x => `<span>${esc(x.days)}</span><span>${esc(x.time)}</span>`).join('');
-  $('cSoc').innerHTML = (c.socials || []).map(s => `<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('');
+  $('cSoc').innerHTML = (c.socials || []).map(s => `<a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${socIcon(s)}<span>${esc(s.name)}</span></a>`).join('');
   $('cSoc').parentElement.hidden = !(c.socials || []).length;
-  $('cBtn').textContent = c.button_text || '用 LINE 跟我聊聊 →'; $('cBtn').href = safeUrl(c.line_link);
+  $('cBtn').innerHTML = LINE_ICON + `<span>${esc(c.button_text || '用 LINE 跟我聊聊 →')}</span>`; $('cBtn').href = safeUrl(c.line_link);
   if (d.nav_button) { $('navBtn').textContent = d.nav_button.text; $('navBtn').href = safeUrl(d.nav_button.link); }
   if (d.footer) $('foot').textContent = d.footer;
 
@@ -445,18 +487,39 @@ $('cForm').addEventListener('submit', async e => {
 });
 
 /* ---------- motion ---------- */
-const curEl = $('cur');
+const curEl = $('cur'), ringEl = $('ring');
+const cp = {x:0, y:0}, rp = {x:0, y:0}, lastDust = {x:0, y:0, t:0};
+let curOn = false, dustN = 0;
 addEventListener('pointermove', e => {
   mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1;
-  curEl.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+  if (e.pointerType !== 'mouse') return;
+  cp.x = e.clientX; cp.y = e.clientY;
+  curEl.style.transform = `translate(${cp.x}px,${cp.y}px)`;
+  if (!curOn) { curOn = true; rp.x = cp.x; rp.y = cp.y; curEl.classList.add('on'); ringEl.classList.add('on'); }
+  const now = performance.now(), dx = cp.x - lastDust.x, dy = cp.y - lastDust.y;
+  if (now - lastDust.t > 35 && dx * dx + dy * dy > 100 && dustN < 28) {
+    lastDust.x = cp.x; lastDust.y = cp.y; lastDust.t = now; dustN++;
+    const d = document.createElement('i'); d.className = 'dust'; d.setAttribute('aria-hidden', 'true');
+    d.style.left = cp.x + 'px'; d.style.top = cp.y + 'px';
+    d.style.setProperty('--x', (Math.random() * 24 - 12) + 'px'); d.style.setProperty('--y', (Math.random() * 18 + 6) + 'px');
+    const z = .6 + Math.random() * .9; d.style.width = d.style.height = (3 * z) + 'px';
+    d.addEventListener('animationend', () => { d.remove(); dustN--; });
+    document.body.append(d);
+  }
 });
+document.documentElement.addEventListener('pointerleave', () => { curOn = false; curEl.classList.remove('on'); ringEl.classList.remove('on'); });
+(function ringLoop() {
+  rp.x += (cp.x - rp.x) * .16; rp.y += (cp.y - rp.y) * .16;
+  ringEl.style.transform = `translate(${rp.x}px,${rp.y}px)`;
+  requestAnimationFrame(ringLoop);
+})();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
 function bindDynamic() {
   document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
   document.querySelectorAll('a,button,.card').forEach(el => {
     if (el.dataset.cb) return; el.dataset.cb = 1;
-    el.addEventListener('pointerenter', () => curEl.classList.add('big'));
-    el.addEventListener('pointerleave', () => curEl.classList.remove('big'));
+    el.addEventListener('pointerenter', () => { curEl.classList.add('big'); ringEl.classList.add('big'); });
+    el.addEventListener('pointerleave', () => { curEl.classList.remove('big'); ringEl.classList.remove('big'); });
   });
   document.querySelectorAll('.card,[data-tilt]').forEach(c => {
     if (c.dataset.tb) return; c.dataset.tb = 1;
@@ -522,7 +585,7 @@ if (window.THREE) try {
   cam.position.z = 7;
   const grp = new THREE.Group(); sc.add(grp);
   const geo = new THREE.IcosahedronGeometry(1.6, 1);
-  const gem = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:0x111111, metalness:.9, roughness:.25, flatShading:true})); grp.add(gem);
+  const gem = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:0x2c1e14, metalness:.9, roughness:.25, flatShading:true})); grp.add(gem);
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({color:ACCENT, transparent:true, opacity:.9})); edges.scale.setScalar(1.002); grp.add(edges);
   const ringMat = new THREE.MeshBasicMaterial({color:ACCENT});
   const ring = new THREE.Mesh(new THREE.TorusGeometry(2.6, .012, 8, 160), ringMat); ring.rotation.x = 1.2; grp.add(ring);
