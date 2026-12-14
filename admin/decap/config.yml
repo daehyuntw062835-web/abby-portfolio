@@ -4,6 +4,8 @@ backend:
   name: github
   repo: daehyuntw062835-web/abby-portfolio
   branch: main
+  # 網站搬到 Cloudflare 後，登入仍借用 Netlify 上 abby-design 的 GitHub 登入設定
+  site_domain: abby-design.netlify.app
   commit_messages:
     update: "後台更新 {{slug}}"
     uploadMedia: "上傳檔案 {{path}}"

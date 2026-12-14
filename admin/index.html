@@ -170,7 +170,10 @@ const REPO = 'daehyuntw062835-web/abby-portfolio';
 const BRANCH = 'main';
 const FILE = 'content/site.json';
 const MEDIA = '/uploads';
-const SITE = 'https://abby-design.netlify.app';
+/* 網站網址：在網站上開後台就用目前網址（Cloudflare 或 Netlify 都可以）；本機測試時用正式網址 */
+const SITE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'https://abby-design.netlify.app' : location.origin;
+/* 登入一律借用 Netlify 上 abby-design 這個網站設定的 GitHub 登入（登入不算部署，不會扣點數） */
+const AUTH_SITE = 'abby-design.netlify.app';
 const MOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /mock/.test(location.search);
 const KEY = 'abby-admin-token';
 
@@ -225,11 +228,11 @@ async function gh(method, path, body, accept) {
  return accept === RAW ? r.text() : r.json();
 }
 
-/* Netlify 幫忙做 GitHub 登入（和舊後台同一套，不用另外設定） */
+/* Netlify 幫忙做 GitHub 登入（和舊後台同一套；網站搬到 Cloudflare 後照樣能用） */
 function netlifyLogin() {
  return new Promise((res, rej) => {
   const base = 'https://api.netlify.com';
-  const site = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'abby-design.netlify.app' : location.hostname;
+  const site = AUTH_SITE;
   const w = window.open(`${base}/auth?provider=github&site_id=${encodeURIComponent(site)}&scope=repo`, 'Netlify Authorization', 'width=960,height=640');
   if (!w) return rej(new Error('彈出視窗被擋住了，請允許這個網站開啟彈出視窗後再按一次。'));
   const ok = 'authorization:github:success:', bad = 'authorization:github:error:';
@@ -405,7 +408,7 @@ async function addFiles(list, kind) {
    if (files.length > 1) busy('正在處理圖片…', `${i + 1} / ${files.length}`);
    f = await shrink(f);
   }
-  if (kind === 'video' && f.size > 50e6) { skipped.push(f.name + '（超過 50MB，請先壓縮）'); continue; }
+  if (kind === 'video' && f.size > 25e6) { skipped.push(f.name + '（超過 25MB，請先壓縮成 720p）'); continue; }
   if (kind !== 'video' && f.size > 25e6) { skipped.push(f.name + '（超過 25MB）'); continue; }
   const ext = f.type === 'image/jpeg' ? 'jpg' : f.type === 'image/png' ? 'png' : (ext0.replace(/[^a-z0-9]/g, '') || 'bin');
   const pre = kind === 'image' ? 'img' : kind === 'video' ? 'video' : 'file';
@@ -532,7 +535,7 @@ const V = {
   <div class="card mt">${fld('備註', 'plan_note')}</div>`;
  },
  contact() {
-  return secHead('contact') + `<div class="grid g2"><div class="card"><h2>聯絡方式</h2><div class="row2">${fld('LINE ID', 'contact.line_id')}${fld('Email', 'contact.email', {type: 'email'})}</div>${fld('LINE 連結', 'contact.line_link', {type: 'url'})}${fld('聯絡區的按鈕文字', 'contact.button_text')}</div>
+  return secHead('contact') + `<div class="grid g2"><div class="card"><h2>聯絡方式</h2><div class="row2">${fld('LINE ID', 'contact.line_id')}${fld('Email', 'contact.email', {type: 'email'})}</div>${fld('LINE 連結', 'contact.line_link', {type: 'url'})}${fld('聯絡區的按鈕文字', 'contact.button_text')}${fld('留言表單金鑰（Web3Forms）', 'contact.form_key', {ph: '例如 1a2b3c4d-....', hint: '填了之後，網站上的留言會直接寄到你的信箱。沒填的話，訪客按「送出」會改用他自己的 Email 寄給你。'})}</div>
   <div class="card"><h2>聯絡時間<span class="sp"></span><button type="button" class="pill sm" data-add="contact.hours">＋ 新增</button></h2><table class="tbl"><tbody>${D.contact.hours.map((h, i) => `<tr><td>${cell(`contact.hours.${i}.days`, {label: '日期', ph: 'Mon – Fri'})}</td><td>${cell(`contact.hours.${i}.time`, {label: '時間', ph: '9:00 – 18:00'})}</td><td class="x">${rowBtns('contact.hours', i)}</td></tr>`).join('')}</tbody></table></div>
   <div class="card"><h2>社群連結<span class="sp"></span><button type="button" class="pill sm" data-add="contact.socials">＋ 新增</button></h2><table class="tbl"><tbody>${D.contact.socials.map((s, i) => `<tr><td style="width:34%">${cell(`contact.socials.${i}.name`, {label: '名稱', ph: 'Instagram'})}</td><td>${cell(`contact.socials.${i}.link`, {label: '連結', ph: 'https://'})}</td><td class="x">${rowBtns('contact.socials', i)}</td></tr>`).join('')}</tbody></table></div>
   <div class="card"><h2>右上角按鈕與頁尾</h2><div class="row2">${fld('右上角按鈕文字', 'nav_button.text')}${fld('右上角按鈕連結', 'nav_button.link', {type: 'url'})}</div>${fld('頁尾文字', 'footer')}</div></div>`;
@@ -573,7 +576,7 @@ function drawLayer() {
   L.innerHTML = `<div class="mask" data-close><div class="drawer" role="dialog" aria-modal="true" aria-label="編輯作品" ${old ? 'style="animation:none"' : ''}><div class="dh"><button type="button" class="ib" data-close aria-label="關閉">←</button><b>${esc(w.title || '新作品')}</b><span class="swl">在網站顯示 ${sw(!w.hidden, 'data-whide', '在網站顯示這本作品')}</span><button type="button" class="pill dark sm" data-close>完成</button></div>
   <div class="db"><div class="card"><h2>基本資料</h2>${fld('作品名稱', p + '.title')}<div class="row2">${fld('類別', p + '.category', {hint: '例：平面設計、攝影'})}${fld('期間', p + '.period', {ph: '2024 年 3 月'})}</div>${fld('地點', p + '.place', {ph: '可不填'})}${fld('說明', p + '.description', {ta: 1, rows: 4})}</div>
   <div class="card"><h2>作品內容<span class="sp"></span><div class="seg" role="group" aria-label="作品類型"><button type="button" aria-pressed="${mode === 'img'}" data-mode="img">圖片</button><button type="button" aria-pressed="${mode === 'video'}" data-mode="video">影片</button></div></h2>
-  ${mode === 'video' ? `<div class="drop">${w.video ? `目前影片：<b>${esc(w.video.split('/').pop())}</b>${pending.has(w.video) ? '（未發佈）' : ''}<br>` : '還沒有影片<br>'}<label class="pill" style="margin-top:8px">${w.video ? '更換影片' : '上傳影片'}（mp4）<input type="file" hidden accept="video/mp4" data-video="${p}.video"></label>${w.video ? ` <button type="button" class="pill danger" data-clear="${p}.video" style="margin-top:8px">移除影片</button>` : ''}<small>50MB 以下；太大的影片請先用剪映或 iMovie 匯出 720p</small></div>
+  ${mode === 'video' ? `<div class="drop">${w.video ? `目前影片：<b>${esc(w.video.split('/').pop())}</b>${pending.has(w.video) ? '（未發佈）' : ''}<br>` : '還沒有影片<br>'}<label class="pill" style="margin-top:8px">${w.video ? '更換影片' : '上傳影片'}（mp4）<input type="file" hidden accept="video/mp4" data-video="${p}.video"></label>${w.video ? ` <button type="button" class="pill danger" data-clear="${p}.video" style="margin-top:8px">移除影片</button>` : ''}<small>25MB 以下；太大的影片請先用剪映或 iMovie 匯出 720p</small></div>
    <h2 style="margin-top:16px">影片封面</h2>${single(p + '.cover', '封面', '作品卡片和影片播放前顯示的圖片')}`
   : gallery(p + '.images', p + '.cover')}</div>
   <div class="card"><h2>位置與刪除</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="color:var(--mute);font-size:13.5px">目前是第 ${i + 1} 本</span><button type="button" class="pill sm" data-wmv="-1" ${i ? '' : 'disabled'}>← 往前</button><button type="button" class="pill sm" data-wmv="1" ${i < D.works.length - 1 ? '' : 'disabled'}>往後 →</button><span style="flex:1"></span><button type="button" class="pill sm danger" data-delwork>刪除這本作品</button></div></div></div></div></div>`;

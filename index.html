@@ -276,10 +276,10 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
         <div><h5>社群</h5><div class="soc" id="cSoc"></div></div>
         <a class="pill" id="cBtn" href="#" target="_blank" rel="noopener"></a>
       </div>
-      <form class="rv" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="cForm">
+      <form class="rv" name="contact" method="POST" id="cForm">
         <h4>留言給我</h4>
         <input type="hidden" name="form-name" value="contact">
-        <p class="hp"><label>請勿填寫 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hp"><label>請勿填寫 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
         <div class="two">
           <label>姓名<input id="f-name" name="name" required autocomplete="name"></label>
           <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
@@ -308,6 +308,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 const reduce = false; /* 動畫一律播放，不理會系統的「減少動態效果」 */
 const ACCENT = '#e8d6b8';
 const mouse = {x:0, y:0};
+let siteData = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => { u = String(u || '').trim(); if (!u) return '#'; if (/^(https?:|mailto:|tel:|#)/i.test(u)) return u; if (/^\/\//.test(u) || /^[a-z]+:/i.test(u)) return '#'; return u.replace(/^\.?\//, ''); };
@@ -341,6 +342,7 @@ function socIcon(s) {
 }
 
 function render(d) {
+  siteData = d;
   data = d;
   if (d.seo?.title) document.title = d.seo.title;
   const h = d.hero || {};
@@ -472,14 +474,25 @@ $('vPrev').onclick = () => go(cur - 1); $('vNext').onclick = () => go(cur + 1); 
 dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 dlg.addEventListener('click', e => { if (e.target.classList.contains('slide')) closeViewer(); });
 
-/* ---------- contact form (Netlify Forms) ---------- */
+/* ---------- 留言表單：有 Web3Forms 金鑰就直接寄到信箱；沒有的話改用訪客自己的 Email 寄出 ---------- */
 $('cForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const f = e.target, st = $('fStatus');
+  const f = e.target, st = $('fStatus'), c = (siteData && siteData.contact) || {};
+  const el = f.elements;
+  if (el.botcheck && el.botcheck.checked) return;
+  const name = el.name.value.trim(), email = el.email.value.trim(), msg = el.message.value.trim();
+  if (!c.form_key) {
+    if (!c.email) { st.textContent = '目前無法送出，請改用 LINE 聯絡我。'; return; }
+    location.href = `mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent('網站留言：' + name)}&body=${encodeURIComponent(msg + '\n\n— ' + name + '（' + email + '）')}`;
+    st.textContent = '已開啟你的 Email 程式，按寄出就完成了。';
+    return;
+  }
   st.textContent = '傳送中…';
   try {
-    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(f)).toString()});
-    if (!r.ok) throw new Error(r.status);
+    const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({access_key: c.form_key, subject: '網站留言：' + name, from_name: "Abby's Portfolio", name, email, message: msg})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false) throw new Error(j.message || r.status);
     f.reset(); st.textContent = '已收到你的訊息，我會盡快回覆！';
   } catch (err) {
     st.textContent = '目前無法送出，請改用 LINE 或 Email 聯絡我。';
