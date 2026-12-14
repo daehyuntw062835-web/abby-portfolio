@@ -505,8 +505,16 @@ document.fonts && document.fonts.ready.then(() => { fit(); onScroll(); });
 addEventListener('resize', fit); fit();
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-/* ---------- three.js hero ---------- */
-if (window.THREE) {
+/* ---------- 內容：先載入，3D 出錯也不影響；失敗會自動再試 ---------- */
+(function load(n) {
+  fetch('content/site.json', {cache:'no-cache'})
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => { render(d); fit(); onScroll(); })
+    .catch(err => { console.error('內容載入失敗', err); if (n < 3) setTimeout(() => load(n + 1), 800 * (n + 1)); });
+})(0);
+
+/* ---------- three.js hero（出錯時略過，不影響其他內容） ---------- */
+if (window.THREE) try {
   const cv = $('gl');
   const rn = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
   rn.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -543,9 +551,7 @@ if (window.THREE) {
     rn.render(sc, cam);
   };
   loop();
-}
-
-fetch('content/site.json', {cache:'no-cache'}).then(r => r.json()).then(d => { render(d); fit(); onScroll(); }).catch(err => console.error('內容載入失敗', err));
+} catch (err) { console.error('3D 載入失敗', err); }
 }
 </script>
 </body>
