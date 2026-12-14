@@ -57,7 +57,7 @@ button:disabled{opacity:.5;cursor:default}
 .f{display:block;margin-bottom:14px}
 .f>span{display:block;font-size:13px;color:var(--mute);margin-bottom:5px;font-weight:500}
 .f>small{display:block;font-size:12px;color:#8b93a7;margin-top:4px}
-input[type=text],input[type=url],input[type=email],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfe;font-size:16px;min-height:44px}
+input[type=text],input[type=url],input[type=email],input[type=password],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfe;font-size:16px;min-height:44px}
 textarea{min-height:96px;resize:vertical}
 input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 12px}
@@ -140,6 +140,10 @@ input:focus,textarea:focus{border-color:var(--blue);background:#fff;outline:none
 .login p{color:var(--mute);margin:0 0 22px;font-size:14px}
 .login .pill{width:100%;min-height:48px;font-size:16px}
 .login .err{color:var(--red);font-size:13.5px;margin-top:14px}
+.login details{margin-top:18px;text-align:left;font-size:13.5px;color:var(--mute)}
+.login summary{cursor:pointer;text-align:center;color:var(--ink,#1d2433);font-weight:600}
+.login ol{margin:12px 0;padding-left:20px;line-height:1.7}
+.login details .pill{margin-top:10px}
 .badge{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--nav);color:var(--mint);font-weight:900;font-size:22px}
 .user{display:flex;align-items:center;gap:10px}
 .user img{width:36px;height:36px;border-radius:50%}
@@ -223,7 +227,7 @@ async function gh(method, path, body, accept) {
   method, cache: 'no-store',
   headers: {Authorization: 'token ' + TOKEN, Accept: accept || 'application/vnd.github+json', ...(body ? {'Content-Type': 'application/json'} : {})},
   body: body ? JSON.stringify(body) : undefined});
- if (r.status === 401) { logout('登入已過期，請重新登入。'); throw Object.assign(new Error('401'), {quiet: true}); }
+ if (r.status === 401) { logout('登入失敗或已過期，請重新登入。用金鑰的話，請確認整串都有貼到。'); throw Object.assign(new Error('401'), {quiet: true}); }
  if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.message || ('HTTP ' + r.status)), {status: r.status}); }
  return accept === RAW ? r.text() : r.json();
 }
@@ -261,10 +265,24 @@ function showLogin(msg) {
  busy(null);
  $('#root').innerHTML = `<div class="login"><div class="card"><span class="badge">AB</span><h1>網站後台</h1><p>用你的 GitHub 帳號登入，就可以修改 abby-design 網站的內容。</p>
   <button type="button" class="pill dark" id="loginBtn">用 GitHub 登入</button>${msg ? `<div class="err" role="alert">${esc(msg)}</div>` : ''}
+  <details id="tokBox"><summary>按了沒反應？改用金鑰登入</summary>
+   <ol><li>打開 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 建立金鑰頁面</a></li>
+   <li>Token name 隨便取，Expiration 選 <b>No expiration</b>（或 1 年）</li>
+   <li>Repository access 選 <b>Only select repositories</b> → 勾 <b>abby-portfolio</b></li>
+   <li>Permissions → Repository permissions → <b>Contents</b> 改成 <b>Read and write</b></li>
+   <li>按 Generate token，複製那串 github_pat_… 貼到下面</li></ol>
+   <input type="password" id="tokIn" placeholder="github_pat_..." autocomplete="off">
+   <button type="button" class="pill dark" id="tokBtn">用金鑰登入</button>
+   <p style="margin:10px 0 0;font-size:12px">金鑰只會存在這台電腦的瀏覽器裡，不會給別人。</p></details>
   <p style="margin:22px 0 0;font-size:12.5px">舊版後台仍可使用：<a href="decap/">打開舊版後台</a></p></div></div>`;
  $('#loginBtn').onclick = async () => {
   try { const t = await netlifyLogin(); TOKEN = t; try { localStorage.setItem(KEY, t); } catch (e) {} await start(); }
   catch (e) { showLogin(e.message || '登入失敗，請再試一次。'); }
+ };
+ $('#tokBtn').onclick = async () => {
+  const t = $('#tokIn').value.trim();
+  if (!t) return;
+  TOKEN = t; try { localStorage.setItem(KEY, t); } catch (e) {} await start();
  };
 }
 
